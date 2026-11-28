@@ -1,0 +1,31 @@
+{
+  "mysql_sql": "SELECT * FROM products WHERE category = 'Electronics' AND price BETWEEN 100.00 AND 200.00",
+  "mongo_find": [
+    {
+      "category": "Electronics",
+      "price": {
+        "$gte": 100,
+        "$lte": 200
+      }
+    },
+    null,
+    null,
+    0
+  ],
+  "index_definitions": [
+    [
+      [
+        "category",
+        1
+      ]
+    ]
+  ],
+  "index_commands": [
+    [
+      [
+        "category",
+        1
+      ]
+    ]
+  ]
+}

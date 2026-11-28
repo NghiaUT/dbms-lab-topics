@@ -1,0 +1,234 @@
+{
+  "experiment": "E5",
+  "dbms": "mysql",
+  "configuration": "baseline",
+  "status": "COMPLETED",
+  "query": "ordered insert IDs 1..50000",
+  "indexes": [
+    {
+      "Table": "products_write",
+      "Non_unique": 0,
+      "Key_name": "PRIMARY",
+      "Seq_in_index": 1,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 0,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    }
+  ],
+  "warmup_runs": 0,
+  "measured_runs": 5,
+  "timings_ms": [
+    4497.8563,
+    6684.856,
+    2875.5471,
+    3472.2008,
+    3760.84
+  ],
+  "median_ms": 3760.84,
+  "min_ms": 2875.5471,
+  "max_ms": 6684.856,
+  "write_overhead": 1.0,
+  "result_count": 50000,
+  "rows_examined": null,
+  "keys_examined": null,
+  "docs_examined": null,
+  "batch_size": 1000,
+  "trials": [
+    {
+      "trial": 1,
+      "wall_ms": 4497.8563,
+      "record_count": 50000,
+      "id_bounds": [
+        1,
+        50000
+      ],
+      "batch_size": 1000,
+      "indexes": [
+        {
+          "Table": "products_write",
+          "Non_unique": 0,
+          "Key_name": "PRIMARY",
+          "Seq_in_index": 1,
+          "Column_name": "id",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        }
+      ],
+      "storage": [
+        {
+          "DATA_LENGTH": 16269312,
+          "INDEX_LENGTH": 0,
+          "DATA_FREE": 4194304
+        }
+      ],
+      "import_errors": []
+    },
+    {
+      "trial": 2,
+      "wall_ms": 6684.856,
+      "record_count": 50000,
+      "id_bounds": [
+        1,
+        50000
+      ],
+      "batch_size": 1000,
+      "indexes": [
+        {
+          "Table": "products_write",
+          "Non_unique": 0,
+          "Key_name": "PRIMARY",
+          "Seq_in_index": 1,
+          "Column_name": "id",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        }
+      ],
+      "storage": [
+        {
+          "DATA_LENGTH": 16269312,
+          "INDEX_LENGTH": 0,
+          "DATA_FREE": 4194304
+        }
+      ],
+      "import_errors": []
+    },
+    {
+      "trial": 3,
+      "wall_ms": 2875.5471,
+      "record_count": 50000,
+      "id_bounds": [
+        1,
+        50000
+      ],
+      "batch_size": 1000,
+      "indexes": [
+        {
+          "Table": "products_write",
+          "Non_unique": 0,
+          "Key_name": "PRIMARY",
+          "Seq_in_index": 1,
+          "Column_name": "id",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        }
+      ],
+      "storage": [
+        {
+          "DATA_LENGTH": 16269312,
+          "INDEX_LENGTH": 0,
+          "DATA_FREE": 4194304
+        }
+      ],
+      "import_errors": []
+    },
+    {
+      "trial": 4,
+      "wall_ms": 3472.2008,
+      "record_count": 50000,
+      "id_bounds": [
+        1,
+        50000
+      ],
+      "batch_size": 1000,
+      "indexes": [
+        {
+          "Table": "products_write",
+          "Non_unique": 0,
+          "Key_name": "PRIMARY",
+          "Seq_in_index": 1,
+          "Column_name": "id",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        }
+      ],
+      "storage": [
+        {
+          "DATA_LENGTH": 16269312,
+          "INDEX_LENGTH": 0,
+          "DATA_FREE": 4194304
+        }
+      ],
+      "import_errors": []
+    },
+    {
+      "trial": 5,
+      "wall_ms": 3760.84,
+      "record_count": 50000,
+      "id_bounds": [
+        1,
+        50000
+      ],
+      "batch_size": 1000,
+      "indexes": [
+        {
+          "Table": "products_write",
+          "Non_unique": 0,
+          "Key_name": "PRIMARY",
+          "Seq_in_index": 1,
+          "Column_name": "id",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        }
+      ],
+      "storage": [
+        {
+          "DATA_LENGTH": 16269312,
+          "INDEX_LENGTH": 0,
+          "DATA_FREE": 4194304
+        }
+      ],
+      "import_errors": []
+    }
+  ],
+  "notes": [
+    "Fresh empty products_write per trial. Default durability; client wall time excludes source parsing and index creation."
+  ]
+}

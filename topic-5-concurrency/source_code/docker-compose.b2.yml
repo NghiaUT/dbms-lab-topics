@@ -1,0 +1,38 @@
+name: dbms-b2
+
+services:
+  mongodb:
+    image: mongo:8.0@sha256:4a4ab5d4834207389e0d7270fac988e21ffedccecba77991a552f755df229907
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: dbms_admin
+      MONGO_INITDB_ROOT_PASSWORD: ${DBMS_MONGO_ROOT_PASSWORD:?Local .env is required}
+      B2_REPLICA_SET: rsB2
+      DBMS_MONGO_PASSWORD: ${DBMS_MONGO_PASSWORD:?Local .env is required}
+    ports:
+      - "127.0.0.1:27019:27017"
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        umask 077
+        if [ ! -s /run/mongodb-key/keyfile ]; then
+          openssl rand -base64 756 > /run/mongodb-key/keyfile
+        fi
+        chown mongodb:mongodb /run/mongodb-key/keyfile
+        chmod 400 /run/mongodb-key/keyfile
+        exec /usr/local/bin/docker-entrypoint.sh mongod \
+          --replSet rsB2 --keyFile /run/mongodb-key/keyfile --bind_ip_all \
+          --setParameter transactionLifetimeLimitSeconds=600
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_key:/run/mongodb-key
+      - ./experiments/concurrency_control/setup/mongodb_setup.js:/opt/b2/setup-mongodb.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--host", "127.0.0.1", "--eval", "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  mongodb_data:
+  mongodb_key:

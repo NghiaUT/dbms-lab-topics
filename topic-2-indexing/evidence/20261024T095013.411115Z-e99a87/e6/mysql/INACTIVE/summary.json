@@ -1,0 +1,76 @@
+{
+  "experiment": "E6",
+  "dbms": "mysql",
+  "configuration": "INACTIVE",
+  "status": "COMPLETED",
+  "query": "SELECT * FROM products WHERE status = 'INACTIVE'",
+  "indexes": [
+    {
+      "Table": "products",
+      "Non_unique": 0,
+      "Key_name": "PRIMARY",
+      "Seq_in_index": 1,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 98248,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "products",
+      "Non_unique": 1,
+      "Key_name": "bench_0",
+      "Seq_in_index": 1,
+      "Column_name": "status",
+      "Collation": "A",
+      "Cardinality": 3,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    }
+  ],
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "timings_ms": [
+    459.4797,
+    545.6803,
+    555.0049,
+    486.4554,
+    475.5677,
+    520.8686,
+    543.0454
+  ],
+  "median_ms": 520.8686,
+  "min_ms": 459.4797,
+  "max_ms": 555.0049,
+  "result_count": 15000,
+  "plan_summary": {
+    "chosen_index": "bench_0",
+    "access_type": "ref",
+    "estimated_rows": 28328,
+    "extra": null,
+    "actual_iterator_output": [
+      {
+        "EXPLAIN": "-> Index lookup on products using bench_0 (status='INACTIVE')  (cost=4348 rows=28328) (actual time=0.0278..25.8 rows=15000 loops=1)\n"
+      }
+    ]
+  },
+  "rows_examined": null,
+  "keys_examined": null,
+  "docs_examined": null,
+  "notes": [
+    "MySQL rows_examined has no fabricated cross-engine equivalent; actual rows/time/loops remain in EXPLAIN ANALYZE text.",
+    "Warm client-consumed wall time; server plan timings are separate observations."
+  ]
+}

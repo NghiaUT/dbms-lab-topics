@@ -1,0 +1,9 @@
+{
+  "find": "products",
+  "filter": {
+    "status": "ACTIVE"
+  },
+  "hint": {
+    "$natural": 1
+  }
+}

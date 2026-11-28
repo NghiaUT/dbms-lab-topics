@@ -1,0 +1,35 @@
+{
+  "experiment": "E6b",
+  "dbms": "mysql",
+  "configuration": "DISCONTINUED/natural",
+  "status_value": "DISCONTINUED",
+  "mode": "natural",
+  "result_count": 4000,
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "metrics": {
+    "access_type": "ref",
+    "chosen_index": "bench_e6b_status",
+    "estimated_rows": 4000,
+    "actual_iterator_output": [
+      {
+        "EXPLAIN": "-> Index lookup on products using bench_e6b_status (status='DISCONTINUED')  (cost=1400 rows=4000) (actual time=0.014..5.2 rows=4000 loops=1)\n"
+      }
+    ]
+  },
+  "timings_ms": [
+    47.5382,
+    50.7917,
+    51.4118,
+    42.6855,
+    52.9956,
+    57.7008,
+    57.0004
+  ],
+  "median_ms": 51.4118,
+  "q1_ms": 49.164950000000005,
+  "q3_ms": 54.998000000000005,
+  "iqr_ms": 5.83305,
+  "min_ms": 42.6855,
+  "max_ms": 57.7008
+}

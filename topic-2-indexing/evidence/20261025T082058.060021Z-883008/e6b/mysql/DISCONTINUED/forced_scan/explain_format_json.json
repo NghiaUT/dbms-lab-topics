@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost_info\": {\n      \"query_cost\": \"10329.80\"\n    },\n    \"table\": {\n      \"table_name\": \"products\",\n      \"access_type\": \"ALL\",\n      \"rows_examined_per_scan\": 98248,\n      \"rows_produced_per_join\": 32749,\n      \"filtered\": \"33.33\",\n      \"cost_info\": {\n        \"read_cost\": \"7054.87\",\n        \"eval_cost\": \"3274.93\",\n        \"prefix_cost\": \"10329.80\",\n        \"data_read_per_join\": \"87M\"\n      },\n      \"used_columns\": [\n        \"id\",\n        \"sku\",\n        \"name\",\n        \"category\",\n        \"price\",\n        \"status\",\n        \"created_at\",\n        \"rating\",\n        \"tags\",\n        \"description\"\n      ],\n      \"attached_condition\": \"(`benchmark_db`.`products`.`status` = 'DISCONTINUED')\"\n    }\n  }\n}"
+  }
+]

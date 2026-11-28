@@ -1,0 +1,35 @@
+{
+  "experiment": "E6b",
+  "dbms": "mysql",
+  "configuration": "DISCONTINUED/forced_scan",
+  "status_value": "DISCONTINUED",
+  "mode": "forced_scan",
+  "result_count": 4000,
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "metrics": {
+    "access_type": "ALL",
+    "chosen_index": null,
+    "estimated_rows": 98248,
+    "actual_iterator_output": [
+      {
+        "EXPLAIN": "-> Filter: (products.`status` = 'DISCONTINUED')  (cost=10330 rows=32749) (actual time=0.0315..47.9 rows=4000 loops=1)\n    -> Table scan on products  (cost=10330 rows=98248) (actual time=0.0173..41.8 rows=100000 loops=1)\n"
+      }
+    ]
+  },
+  "timings_ms": [
+    52.6775,
+    46.9062,
+    48.1514,
+    50.514,
+    48.9647,
+    55.9074,
+    63.3494
+  ],
+  "median_ms": 50.514,
+  "q1_ms": 48.55805,
+  "q3_ms": 54.29245,
+  "iqr_ms": 5.734400000000001,
+  "min_ms": 46.9062,
+  "max_ms": 63.3494
+}

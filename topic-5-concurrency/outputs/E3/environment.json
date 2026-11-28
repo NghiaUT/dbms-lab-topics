@@ -1,0 +1,39 @@
+{
+  "host": {
+    "capturedAt": "2026-10-26T18:59:09.2355002+07:00",
+    "memoryBytes": 16507916288,
+    "os": {
+      "Caption": "Microsoft Windows 11 Home Single Language",
+      "Version": "10.0.26200",
+      "OSArchitecture": "64-bit"
+    },
+    "cpu": {
+      "Name": "Intel(R) Core(TM) Ultra 5 125H",
+      "NumberOfCores": 14,
+      "NumberOfLogicalProcessors": 18
+    }
+  },
+  "docker": {
+    "serverVersion": "28.5.1",
+    "cpus": 18,
+    "memoryBytes": 7995158528,
+    "operatingSystem": "Docker Desktop",
+    "kernelVersion": "5.15.167.4-microsoft-standard-WSL2"
+  },
+  "containers": [
+    {
+      "name": "/dbms-experiments-mysql-1",
+      "memoryBytes": 0,
+      "nanoCpus": 0,
+      "cpuQuota": 0,
+      "cpuPeriod": 0
+    },
+    {
+      "name": "/dbms-experiments-mongodb-1",
+      "memoryBytes": 0,
+      "nanoCpus": 0,
+      "cpuQuota": 0,
+      "cpuPeriod": 0
+    }
+  ]
+}

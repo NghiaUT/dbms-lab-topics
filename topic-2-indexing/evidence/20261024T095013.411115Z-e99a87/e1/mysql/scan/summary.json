@@ -1,0 +1,59 @@
+{
+  "experiment": "E1",
+  "dbms": "mysql",
+  "configuration": "scan",
+  "status": "COMPLETED",
+  "query": "SELECT * FROM products WHERE sku = 'SKU-0054321'",
+  "indexes": [
+    {
+      "Table": "products",
+      "Non_unique": 0,
+      "Key_name": "PRIMARY",
+      "Seq_in_index": 1,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 98248,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    }
+  ],
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "timings_ms": [
+    33.0953,
+    34.4611,
+    42.6287,
+    52.4555,
+    47.4719,
+    32.4877,
+    41.8316
+  ],
+  "median_ms": 41.8316,
+  "min_ms": 32.4877,
+  "max_ms": 52.4555,
+  "result_count": 1,
+  "plan_summary": {
+    "chosen_index": null,
+    "access_type": "ALL",
+    "estimated_rows": 98248,
+    "extra": "Using where",
+    "actual_iterator_output": [
+      {
+        "EXPLAIN": "-> Filter: (products.sku = 'SKU-0054321')  (cost=10330 rows=9825) (actual time=34.1..88.7 rows=1 loops=1)\n    -> Table scan on products  (cost=10330 rows=98248) (actual time=0.0228..74 rows=100000 loops=1)\n"
+      }
+    ]
+  },
+  "rows_examined": null,
+  "keys_examined": null,
+  "docs_examined": null,
+  "notes": [
+    "MySQL rows_examined has no fabricated cross-engine equivalent; actual rows/time/loops remain in EXPLAIN ANALYZE text.",
+    "Warm client-consumed wall time; server plan timings are separate observations."
+  ]
+}

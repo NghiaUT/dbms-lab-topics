@@ -1,0 +1,85 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "benchmark_db.products",
+    "parsedQuery": {
+      "tags": {
+        "$eq": "gaming"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "6D042180",
+    "planCacheShapeHash": "6D042180",
+    "planCacheKey": "B0D1E2E0",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "tags": {
+          "$eq": "gaming"
+        }
+      },
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 19981,
+    "executionTimeMillis": 35,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 100000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "tags": {
+          "$eq": "gaming"
+        }
+      },
+      "nReturned": 19981,
+      "executionTimeMillisEstimate": 34,
+      "works": 100001,
+      "advanced": 19981,
+      "needTime": 80019,
+      "needYield": 0,
+      "saveState": 2,
+      "restoreState": 2,
+      "isEOF": 1,
+      "direction": "forward",
+      "docsExamined": 100000
+    }
+  },
+  "queryShapeHash": "4B550E3A21DB014657884CBAF3DD5FC26970F979920AA31D2EA779D40BFC066B",
+  "command": {
+    "find": "products",
+    "filter": {
+      "tags": "gaming"
+    },
+    "$db": "benchmark_db"
+  },
+  "serverInfo": {
+    "host": "00ef13f918f6",
+    "port": 27017,
+    "version": "8.0.34",
+    "gitVersion": "51db4515a6597aedcf6188ee4e48a27e65b065ae"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

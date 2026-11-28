@@ -1,0 +1,33 @@
+{
+  "experiment": "E6b",
+  "dbms": "mongodb",
+  "configuration": "DRAFT/forced_scan",
+  "status_value": "DRAFT",
+  "mode": "forced_scan",
+  "result_count": 1000,
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "metrics": {
+    "stages": [
+      "COLLSCAN"
+    ],
+    "keys_examined": 0,
+    "docs_examined": 100000,
+    "server_ms": 27
+  },
+  "timings_ms": [
+    36.3584,
+    36.157,
+    35.6148,
+    34.7749,
+    35.7291,
+    34.9506,
+    35.3442
+  ],
+  "median_ms": 35.6148,
+  "q1_ms": 35.147400000000005,
+  "q3_ms": 35.94305,
+  "iqr_ms": 0.7956499999999949,
+  "min_ms": 34.7749,
+  "max_ms": 36.3584
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "configurations": 22,
+  "write_trials": 60,
+  "read_measurements": 112,
+  "forced_scans": 8,
+  "preserved_files": 673,
+  "distinct_block_orders": 5,
+  "scope": "Raw-summary agreement, index definitions, empty targets, randomized order, forced plans, data digests, preservation."
+}

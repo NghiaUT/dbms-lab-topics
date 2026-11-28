@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "-> Index range scan on products using bench_0 over (category = 'Electronics' AND 100.00 <= price <= 200.00), with index condition: ((products.category = 'Electronics') and (products.price between 100.00 and 200.00))  (cost=435 rows=967) (actual time=0.133..3.67 rows=967 loops=1)\n"
+  }
+]

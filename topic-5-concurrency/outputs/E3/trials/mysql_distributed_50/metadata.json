@@ -1,0 +1,53 @@
+{
+  "implementation": "compact-python",
+  "variant": "benchmark",
+  "dbms": "mysql",
+  "workers": 50,
+  "initial_stock": 1000,
+  "repetitions": 1,
+  "timestamp": "2026-10-26T19:06:21.036604+07:00",
+  "python_version": "3.13.0",
+  "driver_versions": {
+    "PyMySQL": "1.2.3",
+    "pymongo": "4.19.0"
+  },
+  "databases": {
+    "mysql": "dbms_concurrency",
+    "mongodb": "dbms_concurrency"
+  },
+  "runtime": {
+    "mysql": {
+      "version": "8.4.13",
+      "server_uuid": "aa6418db-d0d6-11f1-8168-a24b9514cdd8",
+      "deadlock_detection": 1,
+      "flush_log_at_commit": 1,
+      "log_bin": 1,
+      "sync_binlog": 1,
+      "isolation_level": "REPEATABLE-READ",
+      "engine": "InnoDB",
+      "connection_model": "one connection per worker"
+    },
+    "mongodb": {
+      "version": "8.0.34",
+      "replica_set": null,
+      "topology": "Single",
+      "connection_model": "shared MongoClient pool",
+      "retry_writes": false,
+      "engine": "wiredTiger",
+      "cache_max_bytes": 3460300800,
+      "write_concern": {
+        "w": 1,
+        "j": true
+      }
+    }
+  },
+  "seed": 261,
+  "application_retry_count": 0,
+  "engine_retries": "not_observed",
+  "stage": "B3",
+  "total_operations": 1000,
+  "warmup_operations": 100,
+  "workload": "distributed",
+  "repetition": 1,
+  "request_checksum_sha256": "82b3887d1762cee4f6cae85a11a0f946e8ffe8b41c58f9ebf614ebbd6e818952"
+}

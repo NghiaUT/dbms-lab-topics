@@ -1,0 +1,75 @@
+{
+  "experiment": "E3",
+  "dbms": "mongodb",
+  "configuration": "sort_first",
+  "status": "COMPLETED",
+  "query": {
+    "filter": {
+      "category": "Electronics",
+      "price": {
+        "$gte": 100,
+        "$lte": 900
+      }
+    },
+    "projection": null,
+    "sort": [
+      [
+        "created_at",
+        -1
+      ]
+    ],
+    "limit": 50
+  },
+  "indexes": [
+    {
+      "v": 2,
+      "key": {
+        "_id": 1
+      },
+      "name": "_id_"
+    },
+    {
+      "v": 2,
+      "key": {
+        "category": 1,
+        "created_at": -1,
+        "price": 1
+      },
+      "name": "bench_0"
+    }
+  ],
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "timings_ms": [
+    4.1873,
+    3.1535,
+    3.4019,
+    4.1538,
+    2.6863,
+    2.4103,
+    2.2801
+  ],
+  "median_ms": 3.1535,
+  "min_ms": 2.2801,
+  "max_ms": 4.1873,
+  "result_count": 50,
+  "plan_summary": {
+    "stages": [
+      "FETCH",
+      "IXSCAN",
+      "LIMIT"
+    ],
+    "index_names": [
+      "bench_0"
+    ],
+    "nReturned": 50,
+    "executionTimeMillis": 2
+  },
+  "rows_examined": null,
+  "keys_examined": 57,
+  "docs_examined": 50,
+  "notes": [
+    "MySQL rows_examined has no fabricated cross-engine equivalent; actual rows/time/loops remain in EXPLAIN ANALYZE text.",
+    "Warm client-consumed wall time; server plan timings are separate observations."
+  ]
+}

@@ -1,0 +1,65 @@
+
+MYSQL hotspot | workers=1 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=132.14 ops/s | median=7.27 ms | p95=10.24 ms
+
+MONGODB hotspot | workers=1 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=234.03 ops/s | median=4.21 ms | p95=5.73 ms
+
+MYSQL hotspot | workers=10 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=197.28 ops/s | median=49.73 ms | p95=60.70 ms
+
+MONGODB hotspot | workers=10 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=1550.59 ops/s | median=5.95 ms | p95=9.36 ms
+
+MYSQL hotspot | workers=50 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=223.25 ops/s | median=213.79 ms | p95=251.52 ms
+
+MONGODB hotspot | workers=50 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=1024.99 ops/s | median=29.14 ms | p95=59.32 ms
+
+MYSQL hotspot | workers=100 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=74.76 ops/s | median=995.16 ms | p95=2260.37 ms
+
+MONGODB hotspot | workers=100 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=1418.46 ops/s | median=34.75 ms | p95=185.59 ms
+
+MYSQL distributed | workers=1 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=105.63 ops/s | median=6.36 ms | p95=25.49 ms
+
+MONGODB distributed | workers=1 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=233.83 ops/s | median=4.29 ms | p95=5.64 ms
+
+MYSQL distributed | workers=10 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=716.59 ops/s | median=13.37 ms | p95=18.25 ms
+
+MONGODB distributed | workers=10 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=1139.63 ops/s | median=8.07 ms | p95=12.90 ms
+
+MYSQL distributed | workers=50 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=2151.52 ops/s | median=21.44 ms | p95=27.94 ms
+
+MONGODB distributed | workers=50 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=1732.56 ops/s | median=13.76 ms | p95=28.53 ms
+
+MYSQL distributed | workers=100 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=2915.45 ops/s | median=25.85 ms | p95=40.35 ms
+
+MONGODB distributed | workers=100 | N=1000 | lượt 1
+success=1000/1000, hết hàng=0, error=0, unknown=0
+VALID | throughput=1357.01 ops/s | median=22.30 ms | p95=247.14 ms
+Evidence: experiments/concurrency_control/results/20261026T190621034586-b3-python-benchmark-suite-mysql-mongodb-0b66b5

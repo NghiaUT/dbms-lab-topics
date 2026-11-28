@@ -1,0 +1,76 @@
+{
+  "experiment": "E2",
+  "dbms": "mysql",
+  "configuration": "category",
+  "status": "COMPLETED",
+  "query": "SELECT * FROM products WHERE category = 'Electronics' AND price BETWEEN 100.00 AND 200.00",
+  "indexes": [
+    {
+      "Table": "products",
+      "Non_unique": 0,
+      "Key_name": "PRIMARY",
+      "Seq_in_index": 1,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 98051,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "products",
+      "Non_unique": 1,
+      "Key_name": "bench_0",
+      "Seq_in_index": 1,
+      "Column_name": "category",
+      "Collation": "A",
+      "Cardinality": 9,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    }
+  ],
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "timings_ms": [
+    44.3886,
+    41.9838,
+    37.5995,
+    44.552,
+    45.1654,
+    53.923,
+    50.3686
+  ],
+  "median_ms": 44.552,
+  "min_ms": 37.5995,
+  "max_ms": 53.923,
+  "result_count": 967,
+  "plan_summary": {
+    "chosen_index": "bench_0",
+    "access_type": "ref",
+    "estimated_rows": 18560,
+    "extra": "Using where",
+    "actual_iterator_output": [
+      {
+        "EXPLAIN": "-> Filter: (products.price between 100.00 and 200.00)  (cost=1721 rows=2062) (actual time=0.21..13.2 rows=967 loops=1)\n    -> Index lookup on products using bench_0 (category='Electronics')  (cost=1721 rows=18560) (actual time=0.0261..12.3 rows=10000 loops=1)\n"
+      }
+    ]
+  },
+  "rows_examined": null,
+  "keys_examined": null,
+  "docs_examined": null,
+  "notes": [
+    "MySQL rows_examined has no fabricated cross-engine equivalent; actual rows/time/loops remain in EXPLAIN ANALYZE text.",
+    "Warm client-consumed wall time; server plan timings are separate observations."
+  ]
+}

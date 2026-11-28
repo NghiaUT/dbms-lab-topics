@@ -1,0 +1,53 @@
+{
+  "experiment": "E1",
+  "dbms": "mongodb",
+  "configuration": "scan",
+  "status": "COMPLETED",
+  "query": {
+    "filter": {
+      "sku": "SKU-0054321"
+    },
+    "projection": null,
+    "sort": null,
+    "limit": 0
+  },
+  "indexes": [
+    {
+      "v": 2,
+      "key": {
+        "_id": 1
+      },
+      "name": "_id_"
+    }
+  ],
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "timings_ms": [
+    40.4188,
+    34.7616,
+    33.6545,
+    35.0102,
+    35.0155,
+    37.4506,
+    35.3331
+  ],
+  "median_ms": 35.0155,
+  "min_ms": 33.6545,
+  "max_ms": 40.4188,
+  "result_count": 1,
+  "plan_summary": {
+    "stages": [
+      "COLLSCAN"
+    ],
+    "index_names": [],
+    "nReturned": 1,
+    "executionTimeMillis": 55
+  },
+  "rows_examined": null,
+  "keys_examined": 0,
+  "docs_examined": 100000,
+  "notes": [
+    "MySQL rows_examined has no fabricated cross-engine equivalent; actual rows/time/loops remain in EXPLAIN ANALYZE text.",
+    "Warm client-consumed wall time; server plan timings are separate observations."
+  ]
+}

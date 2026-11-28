@@ -1,0 +1,133 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "benchmark_db.products",
+    "parsedQuery": {
+      "tags": {
+        "$eq": "gaming"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "6D042180",
+    "planCacheShapeHash": "6D042180",
+    "planCacheKey": "EFC7AA33",
+    "optimizationTimeMillis": 4,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "tags": 1
+        },
+        "indexName": "bench_0",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "tags": [
+            "tags"
+          ]
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "tags": [
+            "[\"gaming\", \"gaming\"]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 19981,
+    "executionTimeMillis": 22,
+    "totalKeysExamined": 19981,
+    "totalDocsExamined": 19981,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "nReturned": 19981,
+      "executionTimeMillisEstimate": 10,
+      "works": 19982,
+      "advanced": 19981,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 1,
+      "restoreState": 1,
+      "isEOF": 1,
+      "docsExamined": 19981,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 19981,
+        "executionTimeMillisEstimate": 0,
+        "works": 19982,
+        "advanced": 19981,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "keyPattern": {
+          "tags": 1
+        },
+        "indexName": "bench_0",
+        "isMultiKey": true,
+        "multiKeyPaths": {
+          "tags": [
+            "tags"
+          ]
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "tags": [
+            "[\"gaming\", \"gaming\"]"
+          ]
+        },
+        "keysExamined": 19981,
+        "seeks": 1,
+        "dupsTested": 19981,
+        "dupsDropped": 0
+      }
+    }
+  },
+  "queryShapeHash": "4B550E3A21DB014657884CBAF3DD5FC26970F979920AA31D2EA779D40BFC066B",
+  "command": {
+    "find": "products",
+    "filter": {
+      "tags": "gaming"
+    },
+    "$db": "benchmark_db"
+  },
+  "serverInfo": {
+    "host": "00ef13f918f6",
+    "port": 27017,
+    "version": "8.0.34",
+    "gitVersion": "51db4515a6597aedcf6188ee4e48a27e65b065ae"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

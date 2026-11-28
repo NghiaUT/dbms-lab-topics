@@ -1,0 +1,17 @@
+{
+  "mysql_sql": "SELECT * FROM products WHERE sku = 'SKU-0054321'",
+  "mongo_find": [
+    {
+      "sku": "SKU-0054321"
+    },
+    null,
+    null,
+    0
+  ],
+  "index_definitions": [
+    "sku"
+  ],
+  "index_commands": [
+    "CREATE INDEX bench_0 ON products (sku)"
+  ]
+}

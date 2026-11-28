@@ -1,0 +1,26 @@
+
+=== mysql wait repetition=1 ===
+[+00217.070 ms] [MAIN] BEFORE stocks={1: 10, 2: 10}
+[+03609.007 ms] [A] CONNECTED connection_id=7796
+[+03609.160 ms] [B] CONNECTED connection_id=7797
+[+03612.754 ms] [A] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+03612.876 ms] [B] UPDATE_REQUESTED product_id=1
+[+03911.536 ms] [MONITOR] SERVER_LOCK_WAIT_CONFIRMED index=PRIMARY, table=b2_products, database=dbms_concurrency, lock_data=1, lock_mode=X,REC_NOT_GAP, lock_type=RECORD, waiting_connection_id=7797, blocking_connection_id=7796
+[+63924.643 ms] [A] COMMITTED
+[+63926.430 ms] [B] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+63932.724 ms] [B] COMMITTED
+[+64008.961 ms] [MAIN] AFTER stocks={1: 8, 2: 10}
+SUMMARY {"stock1_before": 10, "stock2_before": 10, "stock1_after": 8, "stock2_after": 10, "committed_transactions": 2, "aborted_transactions": 0, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mysql wait repetition=2 ===
+[+00124.150 ms] [MAIN] BEFORE stocks={1: 10, 2: 10}
+[+00941.695 ms] [B] CONNECTED connection_id=7863
+[+00950.375 ms] [A] CONNECTED connection_id=7862
+[+00955.903 ms] [A] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+00956.109 ms] [B] UPDATE_REQUESTED product_id=1
+[+01267.311 ms] [MONITOR] SERVER_LOCK_WAIT_CONFIRMED index=PRIMARY, table=b2_products, database=dbms_concurrency, lock_data=1, lock_mode=X,REC_NOT_GAP, lock_type=RECORD, waiting_connection_id=7863, blocking_connection_id=7862
+[+61292.970 ms] [A] COMMITTED
+[+61296.077 ms] [B] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+61304.773 ms] [B] COMMITTED
+[+61396.650 ms] [MAIN] AFTER stocks={1: 8, 2: 10}
+SUMMARY {"stock1_before": 10, "stock2_before": 10, "stock1_after": 8, "stock2_after": 10, "committed_transactions": 2, "aborted_transactions": 0, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}

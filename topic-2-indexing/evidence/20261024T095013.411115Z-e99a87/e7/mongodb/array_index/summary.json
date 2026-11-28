@@ -1,0 +1,63 @@
+{
+  "experiment": "E7",
+  "dbms": "mongodb",
+  "configuration": "array_index",
+  "status": "COMPLETED",
+  "query": {
+    "filter": {
+      "tags": "gaming"
+    },
+    "projection": null,
+    "sort": null,
+    "limit": 0
+  },
+  "indexes": [
+    {
+      "v": 2,
+      "key": {
+        "_id": 1
+      },
+      "name": "_id_"
+    },
+    {
+      "v": 2,
+      "key": {
+        "tags": 1
+      },
+      "name": "bench_0"
+    }
+  ],
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "timings_ms": [
+    231.2512,
+    292.6429,
+    216.1774,
+    268.1646,
+    234.7187,
+    187.478,
+    204.6747
+  ],
+  "median_ms": 231.2512,
+  "min_ms": 187.478,
+  "max_ms": 292.6429,
+  "result_count": 19981,
+  "plan_summary": {
+    "stages": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "index_names": [
+      "bench_0"
+    ],
+    "nReturned": 19981,
+    "executionTimeMillis": 22
+  },
+  "rows_examined": null,
+  "keys_examined": 19981,
+  "docs_examined": 19981,
+  "notes": [
+    "MySQL rows_examined has no fabricated cross-engine equivalent; actual rows/time/loops remain in EXPLAIN ANALYZE text.",
+    "Warm client-consumed wall time; server plan timings are separate observations."
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "-> Filter: (products.price between 100.00 and 200.00)  (cost=1721 rows=2062) (actual time=0.21..13.2 rows=967 loops=1)\n    -> Index lookup on products using bench_0 (category='Electronics')  (cost=1721 rows=18560) (actual time=0.0261..12.3 rows=10000 loops=1)\n"
+  }
+]

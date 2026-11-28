@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost_info\": {\n      \"query_cost\": \"10329.80\"\n    },\n    \"table\": {\n      \"table_name\": \"products\",\n      \"access_type\": \"ALL\",\n      \"rows_examined_per_scan\": 98248,\n      \"rows_produced_per_join\": 9824,\n      \"filtered\": \"10.00\",\n      \"cost_info\": {\n        \"read_cost\": \"9347.32\",\n        \"eval_cost\": \"982.48\",\n        \"prefix_cost\": \"10329.80\",\n        \"data_read_per_join\": \"26M\"\n      },\n      \"used_columns\": [\n        \"id\",\n        \"sku\",\n        \"name\",\n        \"category\",\n        \"price\",\n        \"status\",\n        \"created_at\",\n        \"rating\",\n        \"tags\",\n        \"description\"\n      ],\n      \"attached_condition\": \"(`benchmark_db`.`products`.`sku` = 'SKU-0054321')\"\n    }\n  }\n}"
+  }
+]

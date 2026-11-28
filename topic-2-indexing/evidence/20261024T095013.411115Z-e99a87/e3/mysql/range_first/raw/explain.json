@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "select_type": "SIMPLE",
+    "table": "products",
+    "partitions": null,
+    "type": "range",
+    "possible_keys": "bench_0",
+    "key": "bench_0",
+    "key_len": "127",
+    "ref": null,
+    "rows": 15178,
+    "filtered": 100.0,
+    "Extra": "Using index condition; Using filesort"
+  }
+]

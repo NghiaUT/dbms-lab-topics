@@ -1,0 +1,85 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "benchmark_db.products",
+    "parsedQuery": {
+      "sku": {
+        "$eq": "SKU-0054321"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "05509EF5",
+    "planCacheShapeHash": "05509EF5",
+    "planCacheKey": "44038E51",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "sku": {
+          "$eq": "SKU-0054321"
+        }
+      },
+      "direction": "forward"
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1,
+    "executionTimeMillis": 55,
+    "totalKeysExamined": 0,
+    "totalDocsExamined": 100000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "COLLSCAN",
+      "filter": {
+        "sku": {
+          "$eq": "SKU-0054321"
+        }
+      },
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 50,
+      "works": 100001,
+      "advanced": 1,
+      "needTime": 99999,
+      "needYield": 0,
+      "saveState": 2,
+      "restoreState": 2,
+      "isEOF": 1,
+      "direction": "forward",
+      "docsExamined": 100000
+    }
+  },
+  "queryShapeHash": "47068B7410DBF00D30767D0A172684E833723C6AA98419BC19B720A31E571999",
+  "command": {
+    "find": "products",
+    "filter": {
+      "sku": "SKU-0054321"
+    },
+    "$db": "benchmark_db"
+  },
+  "serverInfo": {
+    "host": "00ef13f918f6",
+    "port": 27017,
+    "version": "8.0.34",
+    "gitVersion": "51db4515a6597aedcf6188ee4e48a27e65b065ae"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

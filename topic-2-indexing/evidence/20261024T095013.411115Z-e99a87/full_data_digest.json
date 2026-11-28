@@ -1,0 +1,15 @@
+{
+  "canonical": {
+    "rows": 100000,
+    "sha256": "1b34cea9610ce4450f50f2f9a97c5ea6dc4e322a49fd1a0b9a3057df2c5f3260"
+  },
+  "mysql": {
+    "rows": 100000,
+    "sha256": "1b34cea9610ce4450f50f2f9a97c5ea6dc4e322a49fd1a0b9a3057df2c5f3260"
+  },
+  "mongodb": {
+    "rows": 100000,
+    "sha256": "1b34cea9610ce4450f50f2f9a97c5ea6dc4e322a49fd1a0b9a3057df2c5f3260"
+  },
+  "status": "PASS"
+}

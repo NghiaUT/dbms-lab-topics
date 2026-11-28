@@ -1,0 +1,32 @@
+# run.py init-config sinh config.yaml và .env với mật khẩu riêng cho máy.
+mysql:
+  host: 127.0.0.1
+  port: 3307
+  database: dbms_concurrency
+  user: dbms_user
+  password: ""
+  connect_timeout: 5
+  read_timeout: 10
+  write_timeout: 10
+
+mongodb:
+  uri: mongodb://127.0.0.1:27018
+  database: dbms_concurrency
+  user: dbms_user
+  password: ""
+  auth_source: dbms_concurrency
+  server_selection_timeout_ms: 5000
+  connect_timeout_ms: 5000
+  socket_timeout_ms: 10000
+  max_pool_size: 120
+
+# B2 uses the dedicated replica set. Credentials/database reuse mongodb above.
+mongodb_b2:
+  uri: mongodb://127.0.0.1:27019/?directConnection=true&replicaSet=rsB2
+
+experiment:
+  seed: 261
+  workers: [10, 50, 100]
+  total_operations: 10000
+  repetitions: 5
+  output_directory: results

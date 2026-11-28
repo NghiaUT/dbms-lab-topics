@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost_info\": {\n      \"query_cost\": \"10320.00\"\n    },\n    \"table\": {\n      \"table_name\": \"products\",\n      \"access_type\": \"ALL\",\n      \"rows_examined_per_scan\": 98150,\n      \"rows_produced_per_join\": 98150,\n      \"filtered\": \"100.00\",\n      \"cost_info\": {\n        \"read_cost\": \"505.00\",\n        \"eval_cost\": \"9815.00\",\n        \"prefix_cost\": \"10320.00\",\n        \"data_read_per_join\": \"262M\"\n      },\n      \"used_columns\": [\n        \"id\",\n        \"sku\",\n        \"name\",\n        \"category\",\n        \"price\",\n        \"status\",\n        \"created_at\",\n        \"rating\",\n        \"tags\",\n        \"description\"\n      ],\n      \"attached_condition\": \"<cache>('gaming') member of (`benchmark_db`.`products`.`tags`)\"\n    }\n  }\n}"
+  }
+]

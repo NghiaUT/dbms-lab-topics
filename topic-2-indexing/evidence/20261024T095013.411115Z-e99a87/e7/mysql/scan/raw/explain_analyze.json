@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "-> Filter: <cache>('gaming') member of (products.tags)  (cost=10320 rows=98150) (actual time=0.0397..50.1 rows=19981 loops=1)\n    -> Table scan on products  (cost=10320 rows=98150) (actual time=0.0255..35.6 rows=100000 loops=1)\n"
+  }
+]

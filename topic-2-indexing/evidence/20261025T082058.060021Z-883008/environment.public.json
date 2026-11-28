@@ -1,0 +1,95 @@
+{
+  "captured_utc": "2026-10-25T08:21:00.066335+00:00",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "architecture": "AMD64",
+  "logical_cpu_count": 12,
+  "packages": {
+    "PyMySQL": "1.1.2",
+    "pymongo": "4.15.3",
+    "cryptography": "50.0.2",
+    "cffi": "2.1.1",
+    "pycparser": "3.12",
+    "dnspython": "2.9.0"
+  },
+  "mysql_version": [
+    {
+      "version": "8.4.13"
+    }
+  ],
+  "mysql_config": [
+    {
+      "Variable_name": "character_set_server",
+      "Value": "utf8mb4"
+    },
+    {
+      "Variable_name": "collation_server",
+      "Value": "utf8mb4_0900_ai_ci"
+    },
+    {
+      "Variable_name": "innodb_buffer_pool_size",
+      "Value": "134217728"
+    },
+    {
+      "Variable_name": "innodb_flush_log_at_trx_commit",
+      "Value": "1"
+    },
+    {
+      "Variable_name": "innodb_page_size",
+      "Value": "16384"
+    },
+    {
+      "Variable_name": "optimizer_switch",
+      "Value": "index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on"
+    },
+    {
+      "Variable_name": "sync_binlog",
+      "Value": "1"
+    },
+    {
+      "Variable_name": "version_compile_machine",
+      "Value": "x86_64"
+    }
+  ],
+  "mongodb_storage": {
+    "name": "wiredTiger",
+    "supportsCommittedReads": true,
+    "oldestRequiredTimestampForCrashRecovery": "Timestamp(0, 0)",
+    "supportsPendingDrops": true,
+    "dropPendingIdents": 0,
+    "supportsSnapshotReadConcern": true,
+    "readOnly": false,
+    "persistent": true,
+    "backupCursorOpen": false
+  },
+  "image_locks": {
+    "mongodb": "mongo@sha256:4a4ab5d4834207389e0d7270fac988e21ffedccecba77991a552f755df229907",
+    "mysql": "mysql@sha256:76f0358884cb92d9a086d24e5671c38048d3fef40f2588703d73eb55392d6b69"
+  },
+  "source_sha256": {
+    "audit_results.py": "e4187e7ba31fb909ae313afb6bc29178e0726b154894c6a8623177c6d60ed5b6",
+    "audit_supplementary.py": "f97e47efbc006dadeea648763283b4aada283d2ced37587347940fbf9c68636f",
+    "bench.py": "69e1424c26d2b8f4f3016c2d6763e4d650bb26bcdf8efad5745ba860d319c0b7",
+    "supplementary.py": "d6d9f0e67b241b45b5fa31636891a931512ddf8934d743d0aa2aee0035e8df3d",
+    "test_contracts.py": "67bd3fe84ebc96e427491b89691ae02a086e4d3b75ede7be458f2bb027cffaa3",
+    "test_supplementary.py": "606f3febc186ed9535f6f5bd02dde65f22c80eb14f150710cb1511de57201ad3",
+    "verify_dataset.py": "513b75851219026b11ad3907fc9a0e7824a3650ce3576ada8d9be2205118564a",
+    "verify_server_digest.py": "d8b5e59f6e439a97cf9cc6a4e642719d64f3e3a50fe7668b4bbab28ab2b2b82d",
+    "docker-compose.yml": "1de705f4b5d5ca238ae6cad33521150ab5a6ecbc4ccd9d638644a1a680cb86dd",
+    "requirements.txt": "f4118eff749893c6700e5f87f26e0790dba792019b069676fb3b04542b00d0cf"
+  },
+  "mongodb_wiredtiger_cache_max_bytes": 2496659456,
+  "run_id": "20261025T082058.060021Z-883008",
+  "mongodb_version": "8.0.34",
+  "mongodb_config": {
+    "parsed": {
+      "net": {
+        "bindIp": "*"
+      },
+      "security": {
+        "authorization": "enabled"
+      }
+    }
+  },
+  "note": "Selected fields from the original environment record; host identifiers, command logs and local paths omitted."
+}

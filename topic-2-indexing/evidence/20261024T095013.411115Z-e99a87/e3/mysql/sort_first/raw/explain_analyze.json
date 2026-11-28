@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "-> Limit: 50 row(s)  (cost=1730 rows=50) (actual time=0.0343..0.201 rows=50 loops=1)\n    -> Index lookup on products using bench_0 (category='Electronics'), with index condition: (products.price between 100.00 and 900.00)  (cost=1730 rows=19310) (actual time=0.0334..0.196 rows=50 loops=1)\n"
+  }
+]

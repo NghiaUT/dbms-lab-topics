@@ -1,0 +1,169 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "benchmark_db.products",
+    "parsedQuery": {
+      "category": {
+        "$eq": "Books"
+      }
+    },
+    "indexFilterSet": false,
+    "queryHash": "61158AB8",
+    "planCacheShapeHash": "61158AB8",
+    "planCacheKey": "92842799",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "transformBy": {
+        "_id": 0,
+        "name": 1,
+        "price": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+            "category": 1,
+            "price": 1
+          },
+          "indexName": "bench_0",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "category": [],
+            "price": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "category": [
+              "[\"Books\", \"Books\"]"
+            ],
+            "price": [
+              "[MinKey, MaxKey]"
+            ]
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 10000,
+    "executionTimeMillis": 20,
+    "totalKeysExamined": 10000,
+    "totalDocsExamined": 10000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_SIMPLE",
+      "nReturned": 10000,
+      "executionTimeMillisEstimate": 12,
+      "works": 10001,
+      "advanced": 10000,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 1,
+      "restoreState": 1,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "name": 1,
+        "price": 1
+      },
+      "inputStage": {
+        "stage": "FETCH",
+        "nReturned": 10000,
+        "executionTimeMillisEstimate": 2,
+        "works": 10001,
+        "advanced": 10000,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "docsExamined": 10000,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 10000,
+          "executionTimeMillisEstimate": 2,
+          "works": 10001,
+          "advanced": 10000,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "keyPattern": {
+            "category": 1,
+            "price": 1
+          },
+          "indexName": "bench_0",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+            "category": [],
+            "price": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "category": [
+              "[\"Books\", \"Books\"]"
+            ],
+            "price": [
+              "[MinKey, MaxKey]"
+            ]
+          },
+          "keysExamined": 10000,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    }
+  },
+  "queryShapeHash": "EC36524D7FF5C90094C5AFCA33BB9C25946C709FD34914E07152849618410DAB",
+  "command": {
+    "find": "products",
+    "filter": {
+      "category": "Books"
+    },
+    "projection": {
+      "_id": 0,
+      "name": 1,
+      "price": 1
+    },
+    "$db": "benchmark_db"
+  },
+  "serverInfo": {
+    "host": "00ef13f918f6",
+    "port": 27017,
+    "version": "8.0.34",
+    "gitVersion": "51db4515a6597aedcf6188ee4e48a27e65b065ae"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

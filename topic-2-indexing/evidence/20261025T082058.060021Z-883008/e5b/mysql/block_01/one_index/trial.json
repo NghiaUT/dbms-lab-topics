@@ -1,0 +1,58 @@
+{
+  "block": 1,
+  "order": 1,
+  "configuration": "one_index",
+  "dbms": "mysql",
+  "wall_ms": 3652.4686,
+  "counts": {
+    "n": 50000,
+    "lo": 1,
+    "hi": 50000
+  },
+  "empty_count": 0,
+  "batch_size": 1000,
+  "indexes": [
+    {
+      "Table": "products_write_e5b",
+      "Non_unique": 0,
+      "Key_name": "PRIMARY",
+      "Seq_in_index": 1,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 0,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "products_write_e5b",
+      "Non_unique": 1,
+      "Key_name": "bench_0",
+      "Seq_in_index": 1,
+      "Column_name": "sku",
+      "Collation": "A",
+      "Cardinality": 0,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    }
+  ],
+  "storage": [
+    {
+      "DATA_LENGTH": 16269312,
+      "INDEX_LENGTH": 1589248,
+      "DATA_FREE": 4194304
+    }
+  ],
+  "failures": []
+}

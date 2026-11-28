@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "{\n  \"query_block\": {\n    \"select_id\": 1,\n    \"cost_info\": {\n      \"query_cost\": \"1400.00\"\n    },\n    \"table\": {\n      \"table_name\": \"products\",\n      \"access_type\": \"ref\",\n      \"possible_keys\": [\n        \"bench_0\"\n      ],\n      \"key\": \"bench_0\",\n      \"used_key_parts\": [\n        \"status\"\n      ],\n      \"key_length\": \"82\",\n      \"ref\": [\n        \"const\"\n      ],\n      \"rows_examined_per_scan\": 4000,\n      \"rows_produced_per_join\": 4000,\n      \"filtered\": \"100.00\",\n      \"cost_info\": {\n        \"read_cost\": \"1000.00\",\n        \"eval_cost\": \"400.00\",\n        \"prefix_cost\": \"1400.00\",\n        \"data_read_per_join\": \"10M\"\n      },\n      \"used_columns\": [\n        \"id\",\n        \"sku\",\n        \"name\",\n        \"category\",\n        \"price\",\n        \"status\",\n        \"created_at\",\n        \"rating\",\n        \"tags\",\n        \"description\"\n      ]\n    }\n  }\n}"
+  }
+]

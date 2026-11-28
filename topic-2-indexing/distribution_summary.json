@@ -1,0 +1,39 @@
+{
+  "rows": 100000,
+  "seed": 2612026,
+  "category_counts": {
+    "Automotive": 10000,
+    "Beauty": 10000,
+    "Books": 10000,
+    "Clothing": 10000,
+    "Electronics": 10000,
+    "Garden": 10000,
+    "Grocery": 10000,
+    "Home": 10000,
+    "Sports": 10000,
+    "Toys": 10000
+  },
+  "status_counts": {
+    "ACTIVE": 80000,
+    "INACTIVE": 15000,
+    "DRAFT": 1000,
+    "DISCONTINUED": 4000
+  },
+  "price_min": 5.0,
+  "price_max": 999.98,
+  "price_median": 503.25,
+  "electronics_price_100_200": 967,
+  "electronics_price_100_900": 7997,
+  "tag_counts": {
+    "sale": 36100,
+    "premium": 30206,
+    "portable": 25009,
+    "gaming": 19981,
+    "featured": 12147,
+    "eco": 9956,
+    "budget": 9631,
+    "imported": 8019,
+    "popular": 6097,
+    "new": 6015
+  }
+}

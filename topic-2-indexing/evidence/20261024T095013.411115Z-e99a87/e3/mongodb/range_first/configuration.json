@@ -1,0 +1,52 @@
+{
+  "mysql_sql": "SELECT * FROM products WHERE category = 'Electronics' AND price BETWEEN 100.00 AND 900.00 ORDER BY created_at DESC LIMIT 50",
+  "mongo_find": [
+    {
+      "category": "Electronics",
+      "price": {
+        "$gte": 100,
+        "$lte": 900
+      }
+    },
+    null,
+    [
+      [
+        "created_at",
+        -1
+      ]
+    ],
+    50
+  ],
+  "index_definitions": [
+    [
+      [
+        "category",
+        1
+      ],
+      [
+        "price",
+        1
+      ],
+      [
+        "created_at",
+        -1
+      ]
+    ]
+  ],
+  "index_commands": [
+    [
+      [
+        "category",
+        1
+      ],
+      [
+        "price",
+        1
+      ],
+      [
+        "created_at",
+        -1
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "experiment": "E7",
+  "dbms": "mysql",
+  "configuration": "array_index",
+  "status": "COMPLETED",
+  "query": "SELECT * FROM products WHERE 'gaming' MEMBER OF(tags)",
+  "indexes": [
+    {
+      "Table": "products",
+      "Non_unique": 0,
+      "Key_name": "PRIMARY",
+      "Seq_in_index": 1,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 98248,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "products",
+      "Non_unique": 1,
+      "Key_name": "bench_0",
+      "Seq_in_index": 1,
+      "Column_name": null,
+      "Collation": "A",
+      "Cardinality": 9,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "YES",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": "cast(`tags` as char(32) array)"
+    }
+  ],
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "timings_ms": [
+    632.4662,
+    519.759,
+    714.2576,
+    664.3403,
+    671.9307,
+    585.4655,
+    706.5185
+  ],
+  "median_ms": 664.3403,
+  "min_ms": 519.759,
+  "max_ms": 714.2576,
+  "result_count": 19981,
+  "plan_summary": {
+    "chosen_index": "bench_0",
+    "access_type": "ref",
+    "estimated_rows": 37144,
+    "extra": "Using where",
+    "actual_iterator_output": [
+      {
+        "EXPLAIN": "-> Filter: json'\"gaming\"' member of (cast(tags as char(32) array))  (cost=5229 rows=37144) (actual time=0.226..73.9 rows=19981 loops=1)\n    -> Index lookup on products using bench_0 (cast(tags as char(32) array)=json'\"gaming\"')  (cost=5229 rows=37144) (actual time=0.219..68.9 rows=19981 loops=1)\n"
+      }
+    ]
+  },
+  "rows_examined": null,
+  "keys_examined": null,
+  "docs_examined": null,
+  "notes": [
+    "MySQL rows_examined has no fabricated cross-engine equivalent; actual rows/time/loops remain in EXPLAIN ANALYZE text.",
+    "Warm client-consumed wall time; server plan timings are separate observations."
+  ]
+}

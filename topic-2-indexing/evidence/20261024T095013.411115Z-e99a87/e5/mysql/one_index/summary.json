@@ -1,0 +1,336 @@
+{
+  "experiment": "E5",
+  "dbms": "mysql",
+  "configuration": "one_index",
+  "status": "COMPLETED",
+  "query": "ordered insert IDs 1..50000",
+  "indexes": [
+    {
+      "Table": "products_write",
+      "Non_unique": 0,
+      "Key_name": "PRIMARY",
+      "Seq_in_index": 1,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 0,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "products_write",
+      "Non_unique": 1,
+      "Key_name": "bench_0",
+      "Seq_in_index": 1,
+      "Column_name": "sku",
+      "Collation": "A",
+      "Cardinality": 0,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    }
+  ],
+  "warmup_runs": 0,
+  "measured_runs": 5,
+  "timings_ms": [
+    4112.1406,
+    3503.4437,
+    3694.1059,
+    3387.7205,
+    6053.9239
+  ],
+  "median_ms": 3694.1059,
+  "min_ms": 3387.7205,
+  "max_ms": 6053.9239,
+  "write_overhead": 0.9822555333382967,
+  "result_count": 50000,
+  "rows_examined": null,
+  "keys_examined": null,
+  "docs_examined": null,
+  "batch_size": 1000,
+  "trials": [
+    {
+      "trial": 1,
+      "wall_ms": 4112.1406,
+      "record_count": 50000,
+      "id_bounds": [
+        1,
+        50000
+      ],
+      "batch_size": 1000,
+      "indexes": [
+        {
+          "Table": "products_write",
+          "Non_unique": 0,
+          "Key_name": "PRIMARY",
+          "Seq_in_index": 1,
+          "Column_name": "id",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        },
+        {
+          "Table": "products_write",
+          "Non_unique": 1,
+          "Key_name": "bench_0",
+          "Seq_in_index": 1,
+          "Column_name": "sku",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        }
+      ],
+      "storage": [
+        {
+          "DATA_LENGTH": 16269312,
+          "INDEX_LENGTH": 1589248,
+          "DATA_FREE": 4194304
+        }
+      ],
+      "import_errors": []
+    },
+    {
+      "trial": 2,
+      "wall_ms": 3503.4437,
+      "record_count": 50000,
+      "id_bounds": [
+        1,
+        50000
+      ],
+      "batch_size": 1000,
+      "indexes": [
+        {
+          "Table": "products_write",
+          "Non_unique": 0,
+          "Key_name": "PRIMARY",
+          "Seq_in_index": 1,
+          "Column_name": "id",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        },
+        {
+          "Table": "products_write",
+          "Non_unique": 1,
+          "Key_name": "bench_0",
+          "Seq_in_index": 1,
+          "Column_name": "sku",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        }
+      ],
+      "storage": [
+        {
+          "DATA_LENGTH": 16269312,
+          "INDEX_LENGTH": 1589248,
+          "DATA_FREE": 4194304
+        }
+      ],
+      "import_errors": []
+    },
+    {
+      "trial": 3,
+      "wall_ms": 3694.1059,
+      "record_count": 50000,
+      "id_bounds": [
+        1,
+        50000
+      ],
+      "batch_size": 1000,
+      "indexes": [
+        {
+          "Table": "products_write",
+          "Non_unique": 0,
+          "Key_name": "PRIMARY",
+          "Seq_in_index": 1,
+          "Column_name": "id",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        },
+        {
+          "Table": "products_write",
+          "Non_unique": 1,
+          "Key_name": "bench_0",
+          "Seq_in_index": 1,
+          "Column_name": "sku",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        }
+      ],
+      "storage": [
+        {
+          "DATA_LENGTH": 16269312,
+          "INDEX_LENGTH": 1589248,
+          "DATA_FREE": 4194304
+        }
+      ],
+      "import_errors": []
+    },
+    {
+      "trial": 4,
+      "wall_ms": 3387.7205,
+      "record_count": 50000,
+      "id_bounds": [
+        1,
+        50000
+      ],
+      "batch_size": 1000,
+      "indexes": [
+        {
+          "Table": "products_write",
+          "Non_unique": 0,
+          "Key_name": "PRIMARY",
+          "Seq_in_index": 1,
+          "Column_name": "id",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        },
+        {
+          "Table": "products_write",
+          "Non_unique": 1,
+          "Key_name": "bench_0",
+          "Seq_in_index": 1,
+          "Column_name": "sku",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        }
+      ],
+      "storage": [
+        {
+          "DATA_LENGTH": 16269312,
+          "INDEX_LENGTH": 1589248,
+          "DATA_FREE": 4194304
+        }
+      ],
+      "import_errors": []
+    },
+    {
+      "trial": 5,
+      "wall_ms": 6053.9239,
+      "record_count": 50000,
+      "id_bounds": [
+        1,
+        50000
+      ],
+      "batch_size": 1000,
+      "indexes": [
+        {
+          "Table": "products_write",
+          "Non_unique": 0,
+          "Key_name": "PRIMARY",
+          "Seq_in_index": 1,
+          "Column_name": "id",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        },
+        {
+          "Table": "products_write",
+          "Non_unique": 1,
+          "Key_name": "bench_0",
+          "Seq_in_index": 1,
+          "Column_name": "sku",
+          "Collation": "A",
+          "Cardinality": 0,
+          "Sub_part": null,
+          "Packed": null,
+          "Null": "",
+          "Index_type": "BTREE",
+          "Comment": "",
+          "Index_comment": "",
+          "Visible": "YES",
+          "Expression": null
+        }
+      ],
+      "storage": [
+        {
+          "DATA_LENGTH": 16269312,
+          "INDEX_LENGTH": 1589248,
+          "DATA_FREE": 4194304
+        }
+      ],
+      "import_errors": []
+    }
+  ],
+  "notes": [
+    "Fresh empty products_write per trial. Default durability; client wall time excludes source parsing and index creation."
+  ]
+}

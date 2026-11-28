@@ -1,0 +1,24 @@
+
+=== mongodb wait repetition=1 ===
+[+00175.029 ms] [MAIN] BEFORE stocks={1: 10, 2: 10}
+[+63261.208 ms] [A] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+63271.249 ms] [B] WRITE_CONFLICT_112_ABORTED error_labels=['TransientTransactionError']
+[+63276.137 ms] [A] COMMITTED
+[+63302.282 ms] [MAIN] AFTER stocks={1: 9, 2: 10}
+SUMMARY {"stock1_before": 10, "stock2_before": 10, "stock1_after": 9, "stock2_after": 10, "committed_transactions": 1, "aborted_transactions": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb wait repetition=2 ===
+[+00058.679 ms] [MAIN] BEFORE stocks={1: 10, 2: 10}
+[+00795.154 ms] [A] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+00810.725 ms] [B] WRITE_CONFLICT_112_ABORTED error_labels=['TransientTransactionError']
+[+00819.041 ms] [A] COMMITTED
+[+00860.095 ms] [MAIN] AFTER stocks={1: 9, 2: 10}
+SUMMARY {"stock1_before": 10, "stock2_before": 10, "stock1_after": 9, "stock2_after": 10, "committed_transactions": 1, "aborted_transactions": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb wait repetition=3 ===
+[+00097.262 ms] [MAIN] BEFORE stocks={1: 10, 2: 10}
+[+71704.966 ms] [A] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+71713.159 ms] [B] WRITE_CONFLICT_112_ABORTED error_labels=['TransientTransactionError']
+[+71722.391 ms] [A] COMMITTED
+[+71767.837 ms] [MAIN] AFTER stocks={1: 9, 2: 10}
+SUMMARY {"stock1_before": 10, "stock2_before": 10, "stock1_after": 9, "stock2_after": 10, "committed_transactions": 1, "aborted_transactions": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}

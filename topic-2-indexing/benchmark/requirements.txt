@@ -1,0 +1,6 @@
+PyMySQL[rsa]==1.1.2
+pymongo==4.15.3
+cryptography==50.0.2
+cffi==2.1.1
+pycparser==3.12
+dnspython==2.9.0

@@ -1,0 +1,93 @@
+{
+  "seed": 2612026,
+  "blocks": 10,
+  "orders": [
+    {
+      "block": 1,
+      "order": [
+        "one_index",
+        "four_indexes",
+        "baseline"
+      ]
+    },
+    {
+      "block": 2,
+      "order": [
+        "baseline",
+        "one_index",
+        "four_indexes"
+      ]
+    },
+    {
+      "block": 3,
+      "order": [
+        "one_index",
+        "four_indexes",
+        "baseline"
+      ]
+    },
+    {
+      "block": 4,
+      "order": [
+        "four_indexes",
+        "baseline",
+        "one_index"
+      ]
+    },
+    {
+      "block": 5,
+      "order": [
+        "baseline",
+        "one_index",
+        "four_indexes"
+      ]
+    },
+    {
+      "block": 6,
+      "order": [
+        "baseline",
+        "one_index",
+        "four_indexes"
+      ]
+    },
+    {
+      "block": 7,
+      "order": [
+        "one_index",
+        "baseline",
+        "four_indexes"
+      ]
+    },
+    {
+      "block": 8,
+      "order": [
+        "baseline",
+        "one_index",
+        "four_indexes"
+      ]
+    },
+    {
+      "block": 9,
+      "order": [
+        "baseline",
+        "four_indexes",
+        "one_index"
+      ]
+    },
+    {
+      "block": 10,
+      "order": [
+        "one_index",
+        "baseline",
+        "four_indexes"
+      ]
+    }
+  ],
+  "quantiles": "statistics.quantiles(method=inclusive)",
+  "batch_size": 1000,
+  "target": "products_write_e5b",
+  "engine_order": [
+    "mysql",
+    "mongodb"
+  ]
+}

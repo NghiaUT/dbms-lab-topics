@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "-> Filter: (products.`status` = 'ACTIVE')  (cost=10330 rows=32749) (actual time=0.0178..39.8 rows=80000 loops=1)\n    -> Table scan on products  (cost=10330 rows=98248) (actual time=0.0157..32.7 rows=100000 loops=1)\n"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "sql": "SELECT * FROM products IGNORE INDEX (bench_e6b_status) WHERE status = %s",
+  "params": [
+    "DISCONTINUED"
+  ]
+}

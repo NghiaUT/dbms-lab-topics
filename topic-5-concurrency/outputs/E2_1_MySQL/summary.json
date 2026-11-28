@@ -1,0 +1,35 @@
+{
+  "ok": false,
+  "trials": [
+    {
+      "dbms": "mysql",
+      "variant": "wait",
+      "repetition": 1,
+      "stock1_before": 10,
+      "stock2_before": 10,
+      "stock1_after": 8,
+      "stock2_after": 10,
+      "committed_transactions": 2,
+      "aborted_transactions": 0,
+      "error_count": 0,
+      "unknown_outcome_count": 0,
+      "invariant_pass": true,
+      "scenario_pass": true
+    },
+    {
+      "dbms": "mysql",
+      "variant": "wait",
+      "repetition": 2,
+      "stock1_before": 10,
+      "stock2_before": 10,
+      "stock1_after": 8,
+      "stock2_after": 10,
+      "committed_transactions": 2,
+      "aborted_transactions": 0,
+      "error_count": 0,
+      "unknown_outcome_count": 0,
+      "invariant_pass": true,
+      "scenario_pass": true
+    }
+  ]
+}

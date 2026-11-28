@@ -1,0 +1,17 @@
+{
+  "mysql_sql": "SELECT * FROM products WHERE 'gaming' MEMBER OF(tags)",
+  "mongo_find": [
+    {
+      "tags": "gaming"
+    },
+    null,
+    null,
+    0
+  ],
+  "index_definitions": [
+    "(CAST(tags AS CHAR(32) ARRAY))"
+  ],
+  "index_commands": [
+    "CREATE INDEX bench_0 ON products ((CAST(tags AS CHAR(32) ARRAY)))"
+  ]
+}

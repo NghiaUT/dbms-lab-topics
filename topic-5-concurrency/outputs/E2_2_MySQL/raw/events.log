@@ -1,0 +1,39 @@
+
+=== mysql detect repetition=1 ===
+[+00188.908 ms] [MAIN] BEFORE stocks={1: 10, 2: 10}
+[+71557.316 ms] [B] CONNECTED connection_id=8309
+[+71565.560 ms] [A] CONNECTED connection_id=8310
+[+71570.076 ms] [A] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+71570.241 ms] [B] UPDATED_NOT_COMMITTED product_id=2, changed_count=1
+[+71584.294 ms] [B] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+71590.567 ms] [A] DEADLOCK_1213_ROLLED_BACK
+[+71592.025 ms] [B] COMMITTED
+[+71894.475 ms] [MONITOR] DEADLOCK_TRACE relevant=True
+[+71931.857 ms] [MAIN] AFTER stocks={1: 9, 2: 9}
+SUMMARY {"stock1_before": 10, "stock2_before": 10, "stock1_after": 9, "stock2_after": 9, "committed_transactions": 1, "aborted_transactions": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mysql detect repetition=2 ===
+[+00147.599 ms] [MAIN] BEFORE stocks={1: 10, 2: 10}
+[+00759.934 ms] [A] CONNECTED connection_id=8406
+[+00762.202 ms] [B] CONNECTED connection_id=8407
+[+00766.192 ms] [A] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+00766.644 ms] [B] UPDATED_NOT_COMMITTED product_id=2, changed_count=1
+[+00770.753 ms] [A] UPDATED_NOT_COMMITTED product_id=2, changed_count=1
+[+00778.807 ms] [B] DEADLOCK_1213_ROLLED_BACK
+[+00783.103 ms] [A] COMMITTED
+[+01599.381 ms] [MONITOR] DEADLOCK_TRACE relevant=True
+[+01671.711 ms] [MAIN] AFTER stocks={1: 9, 2: 9}
+SUMMARY {"stock1_before": 10, "stock2_before": 10, "stock1_after": 9, "stock2_after": 9, "committed_transactions": 1, "aborted_transactions": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mysql detect repetition=3 ===
+[+00093.527 ms] [MAIN] BEFORE stocks={1: 10, 2: 10}
+[+00644.975 ms] [A] CONNECTED connection_id=8413
+[+00645.228 ms] [B] CONNECTED connection_id=8412
+[+00659.449 ms] [A] UPDATED_NOT_COMMITTED product_id=1, changed_count=1
+[+00660.651 ms] [B] UPDATED_NOT_COMMITTED product_id=2, changed_count=1
+[+00664.331 ms] [A] UPDATED_NOT_COMMITTED product_id=2, changed_count=1
+[+00671.056 ms] [B] DEADLOCK_1213_ROLLED_BACK
+[+00675.591 ms] [A] COMMITTED
+[+01053.769 ms] [MONITOR] DEADLOCK_TRACE relevant=True
+[+01103.272 ms] [MAIN] AFTER stocks={1: 9, 2: 9}
+SUMMARY {"stock1_before": 10, "stock2_before": 10, "stock1_after": 9, "stock2_after": 9, "committed_transactions": 1, "aborted_transactions": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}

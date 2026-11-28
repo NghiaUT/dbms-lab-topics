@@ -1,0 +1,8 @@
+# The manifest verifies the exact canonical bytes after clone.
+/DATASET.md -text
+/distribution_summary.json -text
+/generate_dataset.py -text
+/mongodb_setup.js -text
+/mysql_schema.sql -text
+/products.csv -text
+/products.ndjson -text

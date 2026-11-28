@@ -1,0 +1,36 @@
+[
+  {
+    "Table": "products",
+    "Non_unique": 0,
+    "Key_name": "PRIMARY",
+    "Seq_in_index": 1,
+    "Column_name": "id",
+    "Collation": "A",
+    "Cardinality": 98150,
+    "Sub_part": null,
+    "Packed": null,
+    "Null": "",
+    "Index_type": "BTREE",
+    "Comment": "",
+    "Index_comment": "",
+    "Visible": "YES",
+    "Expression": null
+  },
+  {
+    "Table": "products",
+    "Non_unique": 1,
+    "Key_name": "bench_0",
+    "Seq_in_index": 1,
+    "Column_name": "sku",
+    "Collation": "A",
+    "Cardinality": 98150,
+    "Sub_part": null,
+    "Packed": null,
+    "Null": "",
+    "Index_type": "BTREE",
+    "Comment": "",
+    "Index_comment": "",
+    "Visible": "YES",
+    "Expression": null
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "implementation": "compact-python",
+  "variant": "safe",
+  "dbms": [
+    "mongodb"
+  ],
+  "workers": 2,
+  "initial_stock": 1,
+  "repetitions": 20,
+  "timestamp": "2026-10-26T17:25:59.727064+07:00",
+  "python_version": "3.13.0",
+  "driver_versions": {
+    "PyMySQL": "1.2.3",
+    "pymongo": "4.19.0"
+  },
+  "databases": {
+    "mongodb": "dbms_concurrency"
+  },
+  "runtime": {
+    "mongodb": {
+      "version": "8.0.34",
+      "replica_set": null,
+      "topology": "Single",
+      "connection_model": "shared MongoClient pool",
+      "retry_writes": false,
+      "engine": "wiredTiger",
+      "cache_max_bytes": 3460300800
+    }
+  },
+  "seed": 261,
+  "application_retry_count": 0,
+  "engine_retries": "not_observed"
+}

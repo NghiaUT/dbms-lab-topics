@@ -1,0 +1,35 @@
+{
+  "experiment": "E6b",
+  "dbms": "mysql",
+  "configuration": "DRAFT/forced_scan",
+  "status_value": "DRAFT",
+  "mode": "forced_scan",
+  "result_count": 1000,
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "metrics": {
+    "access_type": "ALL",
+    "chosen_index": null,
+    "estimated_rows": 98248,
+    "actual_iterator_output": [
+      {
+        "EXPLAIN": "-> Filter: (products.`status` = 'DRAFT')  (cost=10330 rows=32749) (actual time=0.731..47.7 rows=1000 loops=1)\n    -> Table scan on products  (cost=10330 rows=98248) (actual time=0.0241..41.9 rows=100000 loops=1)\n"
+      }
+    ]
+  },
+  "timings_ms": [
+    45.1813,
+    50.2998,
+    47.3533,
+    48.144,
+    41.1015,
+    48.4561,
+    41.2045
+  ],
+  "median_ms": 47.3533,
+  "q1_ms": 43.1929,
+  "q3_ms": 48.30005,
+  "iqr_ms": 5.107149999999997,
+  "min_ms": 41.1015,
+  "max_ms": 50.2998
+}

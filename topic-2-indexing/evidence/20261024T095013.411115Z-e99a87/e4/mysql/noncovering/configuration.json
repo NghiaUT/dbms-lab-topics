@@ -1,0 +1,21 @@
+{
+  "mysql_sql": "SELECT name, price FROM products WHERE category = 'Books'",
+  "mongo_find": [
+    {
+      "category": "Books"
+    },
+    {
+      "_id": 0,
+      "name": 1,
+      "price": 1
+    },
+    null,
+    0
+  ],
+  "index_definitions": [
+    "category, price"
+  ],
+  "index_commands": [
+    "CREATE INDEX bench_0 ON products (category, price)"
+  ]
+}

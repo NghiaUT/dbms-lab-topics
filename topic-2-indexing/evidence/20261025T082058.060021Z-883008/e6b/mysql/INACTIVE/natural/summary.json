@@ -1,0 +1,35 @@
+{
+  "experiment": "E6b",
+  "dbms": "mysql",
+  "configuration": "INACTIVE/natural",
+  "status_value": "INACTIVE",
+  "mode": "natural",
+  "result_count": 15000,
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "metrics": {
+    "access_type": "ref",
+    "chosen_index": "bench_e6b_status",
+    "estimated_rows": 28328,
+    "actual_iterator_output": [
+      {
+        "EXPLAIN": "-> Index lookup on products using bench_e6b_status (status='INACTIVE')  (cost=4348 rows=28328) (actual time=0.0151..39.1 rows=15000 loops=1)\n"
+      }
+    ]
+  },
+  "timings_ms": [
+    167.1419,
+    155.7192,
+    152.8982,
+    160.2518,
+    195.9663,
+    162.1986,
+    155.6235
+  ],
+  "median_ms": 160.2518,
+  "q1_ms": 155.67135000000002,
+  "q3_ms": 164.67025,
+  "iqr_ms": 8.998899999999992,
+  "min_ms": 152.8982,
+  "max_ms": 195.9663
+}

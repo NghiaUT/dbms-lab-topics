@@ -1,0 +1,175 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "benchmark_db.products",
+    "parsedQuery": {
+      "$and": [
+        {
+          "category": {
+            "$eq": "Electronics"
+          }
+        },
+        {
+          "price": {
+            "$lte": 200
+          }
+        },
+        {
+          "price": {
+            "$gte": 100
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "062E9467",
+    "planCacheShapeHash": "062E9467",
+    "planCacheKey": "517C3E42",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "FETCH",
+      "filter": {
+        "$and": [
+          {
+            "price": {
+              "$lte": 200
+            }
+          },
+          {
+            "price": {
+              "$gte": 100
+            }
+          }
+        ]
+      },
+      "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+          "category": 1
+        },
+        "indexName": "bench_0",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "category": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "category": [
+            "[\"Electronics\", \"Electronics\"]"
+          ]
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 967,
+    "executionTimeMillis": 10,
+    "totalKeysExamined": 10000,
+    "totalDocsExamined": 10000,
+    "executionStages": {
+      "isCached": false,
+      "stage": "FETCH",
+      "filter": {
+        "$and": [
+          {
+            "price": {
+              "$lte": 200
+            }
+          },
+          {
+            "price": {
+              "$gte": 100
+            }
+          }
+        ]
+      },
+      "nReturned": 967,
+      "executionTimeMillisEstimate": 1,
+      "works": 10001,
+      "advanced": 967,
+      "needTime": 9033,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "docsExamined": 10000,
+      "alreadyHasObj": 0,
+      "inputStage": {
+        "stage": "IXSCAN",
+        "nReturned": 10000,
+        "executionTimeMillisEstimate": 1,
+        "works": 10001,
+        "advanced": 10000,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "keyPattern": {
+          "category": 1
+        },
+        "indexName": "bench_0",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+          "category": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+          "category": [
+            "[\"Electronics\", \"Electronics\"]"
+          ]
+        },
+        "keysExamined": 10000,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+      }
+    }
+  },
+  "queryShapeHash": "7DB9BAB491651B213D2DDBA7360F2802FBDEB11B367A4420812CD55453E4764C",
+  "command": {
+    "find": "products",
+    "filter": {
+      "category": "Electronics",
+      "price": {
+        "$gte": 100,
+        "$lte": 200
+      }
+    },
+    "$db": "benchmark_db"
+  },
+  "serverInfo": {
+    "host": "00ef13f918f6",
+    "port": 27017,
+    "version": "8.0.34",
+    "gitVersion": "51db4515a6597aedcf6188ee4e48a27e65b065ae"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

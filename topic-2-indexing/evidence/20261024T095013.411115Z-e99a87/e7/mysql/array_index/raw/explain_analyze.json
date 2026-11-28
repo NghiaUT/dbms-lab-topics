@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "-> Filter: json'\"gaming\"' member of (cast(tags as char(32) array))  (cost=5229 rows=37144) (actual time=0.226..73.9 rows=19981 loops=1)\n    -> Index lookup on products using bench_0 (cast(tags as char(32) array)=json'\"gaming\"')  (cost=5229 rows=37144) (actual time=0.219..68.9 rows=19981 loops=1)\n"
+  }
+]

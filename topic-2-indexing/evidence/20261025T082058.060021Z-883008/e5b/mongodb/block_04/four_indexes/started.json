@@ -1,0 +1,6 @@
+{
+  "block": 4,
+  "order": 1,
+  "configuration": "four_indexes",
+  "dbms": "mongodb"
+}

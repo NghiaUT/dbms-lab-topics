@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "-> Index lookup on products using bench_e6b_status (status='ACTIVE')  (cost=6427 rows=49124) (actual time=0.0177..146 rows=80000 loops=1)\n"
+  }
+]

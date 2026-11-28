@@ -1,0 +1,45 @@
+name: dbms-experiments
+
+services:
+  mysql:
+    image: mysql:8.4@sha256:76f0358884cb92d9a086d24e5671c38048d3fef40f2588703d73eb55392d6b69
+    environment:
+      MYSQL_DATABASE: dbms_concurrency
+      MYSQL_USER: dbms_user
+      MYSQL_PASSWORD: ${DBMS_MYSQL_PASSWORD:?Run run.py init-config first}
+      MYSQL_ROOT_PASSWORD: ${DBMS_MYSQL_ROOT_PASSWORD:?Run run.py init-config first}
+    ports:
+      - "127.0.0.1:3307:3306"
+    command: ["--max-connections=160", "--character-set-server=utf8mb4"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./experiments/concurrency_control/setup/mysql_setup.sql:/docker-entrypoint-initdb.d/01-setup.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$${MYSQL_PASSWORD}" mysql --protocol=TCP -h127.0.0.1 -u"$${MYSQL_USER}" "$${MYSQL_DATABASE}" -Nse "SELECT 1"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  mongodb:
+    image: mongo:8.0@sha256:4a4ab5d4834207389e0d7270fac988e21ffedccecba77991a552f755df229907
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: dbms_admin
+      MONGO_INITDB_ROOT_PASSWORD: ${DBMS_MONGO_ROOT_PASSWORD:?Run run.py init-config first}
+      MONGO_INITDB_DATABASE: dbms_concurrency
+      DBMS_MONGO_PASSWORD: ${DBMS_MONGO_PASSWORD:?Run run.py init-config first}
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./experiments/concurrency_control/setup/mongodb_setup.js:/docker-entrypoint-initdb.d/01-setup.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--host", "127.0.0.1", "--eval", "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  mysql_data:
+  mongodb_data:

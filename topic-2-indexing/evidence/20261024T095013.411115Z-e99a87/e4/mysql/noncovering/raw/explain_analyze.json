@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "-> Index lookup on products using bench_0 (category='Books')  (cost=3344 rows=18294) (actual time=0.691..25.5 rows=10000 loops=1)\n"
+  }
+]

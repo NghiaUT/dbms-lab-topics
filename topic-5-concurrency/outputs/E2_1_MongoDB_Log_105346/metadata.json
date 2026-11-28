@@ -1,0 +1,40 @@
+{
+  "implementation": "compact-python",
+  "variant": "b2",
+  "dbms": [
+    "mongodb"
+  ],
+  "workers": 2,
+  "initial_stock": 10,
+  "repetitions": 3,
+  "timestamp": "2026-10-26T17:51:28.114353+07:00",
+  "python_version": "3.13.0",
+  "driver_versions": {
+    "PyMySQL": "1.2.3",
+    "pymongo": "4.19.0"
+  },
+  "databases": {
+    "mongodb": "dbms_concurrency"
+  },
+  "runtime": {
+    "mongodb": {
+      "version": "8.0.34",
+      "replica_set": "rsB2",
+      "topology": "Single",
+      "connection_model": "shared MongoClient pool",
+      "retry_writes": false
+    }
+  },
+  "seed": 261,
+  "engine_retries": "not_observed",
+  "table_collection": "b2_products",
+  "mongodb_b2_endpoint": "rsB2; default port 27019",
+  "application_retry_limit": 0,
+  "mongodb_transaction_options": {
+    "read_concern": "snapshot",
+    "write_concern": {
+      "w": "majority",
+      "j": true
+    }
+  }
+}

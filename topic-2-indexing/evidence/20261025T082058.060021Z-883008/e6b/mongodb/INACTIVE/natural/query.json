@@ -1,0 +1,6 @@
+{
+  "find": "products",
+  "filter": {
+    "status": "INACTIVE"
+  }
+}

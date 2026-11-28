@@ -1,0 +1,105 @@
+{
+  "trial": 4,
+  "wall_ms": 4665.3967,
+  "record_count": 50000,
+  "id_bounds": [
+    1,
+    50000
+  ],
+  "batch_size": 1000,
+  "indexes": [
+    {
+      "Table": "products_write",
+      "Non_unique": 0,
+      "Key_name": "PRIMARY",
+      "Seq_in_index": 1,
+      "Column_name": "id",
+      "Collation": "A",
+      "Cardinality": 0,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "products_write",
+      "Non_unique": 1,
+      "Key_name": "bench_0",
+      "Seq_in_index": 1,
+      "Column_name": "sku",
+      "Collation": "A",
+      "Cardinality": 0,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "products_write",
+      "Non_unique": 1,
+      "Key_name": "bench_1",
+      "Seq_in_index": 1,
+      "Column_name": "category",
+      "Collation": "A",
+      "Cardinality": 0,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "products_write",
+      "Non_unique": 1,
+      "Key_name": "bench_2",
+      "Seq_in_index": 1,
+      "Column_name": "price",
+      "Collation": "A",
+      "Cardinality": 0,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    },
+    {
+      "Table": "products_write",
+      "Non_unique": 1,
+      "Key_name": "bench_3",
+      "Seq_in_index": 1,
+      "Column_name": "created_at",
+      "Collation": "A",
+      "Cardinality": 0,
+      "Sub_part": null,
+      "Packed": null,
+      "Null": "",
+      "Index_type": "BTREE",
+      "Comment": "",
+      "Index_comment": "",
+      "Visible": "YES",
+      "Expression": null
+    }
+  ],
+  "storage": [
+    {
+      "DATA_LENGTH": 16269312,
+      "INDEX_LENGTH": 6356992,
+      "DATA_FREE": 4194304
+    }
+  ],
+  "import_errors": []
+}

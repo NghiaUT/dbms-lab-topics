@@ -1,0 +1,34 @@
+{
+  "experiment": "E6b",
+  "dbms": "mongodb",
+  "configuration": "DISCONTINUED/natural",
+  "status_value": "DISCONTINUED",
+  "mode": "natural",
+  "result_count": 4000,
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "metrics": {
+    "stages": [
+      "FETCH",
+      "IXSCAN"
+    ],
+    "keys_examined": 4000,
+    "docs_examined": 4000,
+    "server_ms": 4
+  },
+  "timings_ms": [
+    28.4215,
+    30.1907,
+    30.5729,
+    28.9226,
+    28.1139,
+    28.5261,
+    29.7108
+  ],
+  "median_ms": 28.9226,
+  "q1_ms": 28.4738,
+  "q3_ms": 29.95075,
+  "iqr_ms": 1.4769499999999987,
+  "min_ms": 28.1139,
+  "max_ms": 30.5729
+}

@@ -1,0 +1,1 @@
+.venv/Scripts/python.exe -X utf8 experiments/concurrency_control/run.py benchmark --db both --workload both --workers 1 10 50 100 --total-operations 1000 --warmup 100 --repetitions 1 --save

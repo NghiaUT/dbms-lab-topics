@@ -1,0 +1,35 @@
+{
+  "experiment": "E6b",
+  "dbms": "mysql",
+  "configuration": "DRAFT/natural",
+  "status_value": "DRAFT",
+  "mode": "natural",
+  "result_count": 1000,
+  "warmup_runs": 3,
+  "measured_runs": 7,
+  "metrics": {
+    "access_type": "ref",
+    "chosen_index": "bench_e6b_status",
+    "estimated_rows": 1000,
+    "actual_iterator_output": [
+      {
+        "EXPLAIN": "-> Index lookup on products using bench_e6b_status (status='DRAFT')  (cost=350 rows=1000) (actual time=0.916..4.56 rows=1000 loops=1)\n"
+      }
+    ]
+  },
+  "timings_ms": [
+    18.8359,
+    20.2227,
+    12.4347,
+    13.9965,
+    17.6221,
+    21.6282,
+    23.5775
+  ],
+  "median_ms": 18.8359,
+  "q1_ms": 15.8093,
+  "q3_ms": 20.925449999999998,
+  "iqr_ms": 5.1161499999999975,
+  "min_ms": 12.4347,
+  "max_ms": 23.5775
+}

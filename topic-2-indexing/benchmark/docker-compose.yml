@@ -1,0 +1,25 @@
+name: dbms-index-benchmark
+services:
+  mysql:
+    image: ${MYSQL_IMAGE:-mysql@sha256:76f0358884cb92d9a086d24e5671c38048d3fef40f2588703d73eb55392d6b69}
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+      MYSQL_DATABASE: benchmark_db
+      MYSQL_USER: bench
+      MYSQL_PASSWORD: ${BENCH_PASSWORD:?Set BENCH_PASSWORD in benchmark/.env}
+    ports:
+      - '127.0.0.1:13306:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+  mongodb:
+    image: ${MONGO_IMAGE:-mongo@sha256:4a4ab5d4834207389e0d7270fac988e21ffedccecba77991a552f755df229907}
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: bench
+      MONGO_INITDB_ROOT_PASSWORD: ${BENCH_PASSWORD:?Set BENCH_PASSWORD in benchmark/.env}
+    ports:
+      - '127.0.0.1:27018:27017'
+    volumes:
+      - mongo_data:/data/db
+volumes:
+  mysql_data:
+  mongo_data:

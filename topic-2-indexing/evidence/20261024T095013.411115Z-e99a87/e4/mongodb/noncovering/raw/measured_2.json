@@ -1,0 +1,6 @@
+{
+  "wall_ms": 34.0573,
+  "result_count": 10000,
+  "clock": "perf_counter_ns",
+  "includes": "driver execution, transfer and complete consumption"
+}

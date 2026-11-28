@@ -1,0 +1,35 @@
+{
+  "implementation": "compact-python",
+  "variant": "safe",
+  "dbms": [
+    "mysql"
+  ],
+  "workers": 2,
+  "initial_stock": 1,
+  "repetitions": 20,
+  "timestamp": "2026-10-26T17:13:38.203509+07:00",
+  "python_version": "3.13.0",
+  "driver_versions": {
+    "PyMySQL": "1.2.3",
+    "pymongo": "4.19.0"
+  },
+  "databases": {
+    "mysql": "dbms_concurrency"
+  },
+  "runtime": {
+    "mysql": {
+      "version": "8.4.13",
+      "server_uuid": "aa6418db-d0d6-11f1-8168-a24b9514cdd8",
+      "deadlock_detection": 1,
+      "flush_log_at_commit": 1,
+      "log_bin": 1,
+      "sync_binlog": 1,
+      "isolation_level": "REPEATABLE-READ",
+      "engine": "InnoDB",
+      "connection_model": "one connection per worker"
+    }
+  },
+  "seed": 261,
+  "application_retry_count": 0,
+  "engine_retries": "not_observed"
+}

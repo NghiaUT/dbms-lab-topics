@@ -1,0 +1,3 @@
+dbms,variant,repetition,stock1_before,stock2_before,stock1_after,stock2_after,committed_transactions,aborted_transactions,error_count,unknown_outcome_count,invariant_pass,scenario_pass
+mysql,wait,1,10,10,8,10,2,0,0,0,True,True
+mysql,wait,2,10,10,8,10,2,0,0,0,True,True

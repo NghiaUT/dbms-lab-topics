@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "configurations": 34,
+  "measured_values": 226,
+  "scope": "Evidence completeness, raw-summary agreement, medians, counts and index cardinality; mechanism interpretation is reviewed separately."
+}

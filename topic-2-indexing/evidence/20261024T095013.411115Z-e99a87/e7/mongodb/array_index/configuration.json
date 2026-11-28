@@ -1,0 +1,27 @@
+{
+  "mysql_sql": "SELECT * FROM products WHERE 'gaming' MEMBER OF(tags)",
+  "mongo_find": [
+    {
+      "tags": "gaming"
+    },
+    null,
+    null,
+    0
+  ],
+  "index_definitions": [
+    [
+      [
+        "tags",
+        1
+      ]
+    ]
+  ],
+  "index_commands": [
+    [
+      [
+        "tags",
+        1
+      ]
+    ]
+  ]
+}

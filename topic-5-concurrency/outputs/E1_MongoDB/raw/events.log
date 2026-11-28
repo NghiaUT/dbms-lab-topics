@@ -1,0 +1,220 @@
+
+=== mongodb safe repetition=1 ===
+[+00000.008 ms] [MAIN] BEFORE stock=1
+[+00046.383 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00046.921 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00047.223 ms] [W2] CONDITIONAL_UPDATE
+[+00047.733 ms] [W1] CONDITIONAL_UPDATE
+[+00050.789 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00058.263 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00110.136 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=2 ===
+[+00000.010 ms] [MAIN] BEFORE stock=1
+[+00030.574 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00031.235 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00031.479 ms] [W2] CONDITIONAL_UPDATE
+[+00032.056 ms] [W1] CONDITIONAL_UPDATE
+[+00035.428 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00044.659 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00085.770 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=3 ===
+[+00000.008 ms] [MAIN] BEFORE stock=1
+[+00049.433 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00050.142 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00050.417 ms] [W2] CONDITIONAL_UPDATE
+[+00051.050 ms] [W1] CONDITIONAL_UPDATE
+[+00053.679 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00084.112 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00147.975 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=4 ===
+[+00000.018 ms] [MAIN] BEFORE stock=1
+[+00024.086 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00024.567 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00024.753 ms] [W2] CONDITIONAL_UPDATE
+[+00025.187 ms] [W1] CONDITIONAL_UPDATE
+[+00027.433 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00031.592 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00089.967 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=5 ===
+[+00000.015 ms] [MAIN] BEFORE stock=1
+[+00040.719 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00041.326 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00041.671 ms] [W2] CONDITIONAL_UPDATE
+[+00042.215 ms] [W1] CONDITIONAL_UPDATE
+[+00045.300 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00052.745 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00095.763 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=6 ===
+[+00000.010 ms] [MAIN] BEFORE stock=1
+[+00029.051 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00029.664 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00029.891 ms] [W2] CONDITIONAL_UPDATE
+[+00030.526 ms] [W1] CONDITIONAL_UPDATE
+[+00033.675 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00053.688 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00104.160 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=7 ===
+[+00000.011 ms] [MAIN] BEFORE stock=1
+[+00061.266 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00061.771 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00061.977 ms] [W2] CONDITIONAL_UPDATE
+[+00062.458 ms] [W1] CONDITIONAL_UPDATE
+[+00065.537 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00071.250 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00108.316 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=8 ===
+[+00000.009 ms] [MAIN] BEFORE stock=1
+[+00027.153 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00027.520 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00027.675 ms] [W2] CONDITIONAL_UPDATE
+[+00028.030 ms] [W1] CONDITIONAL_UPDATE
+[+00030.823 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00063.136 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00098.567 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=9 ===
+[+00000.008 ms] [MAIN] BEFORE stock=1
+[+00049.869 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00050.287 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00050.498 ms] [W2] CONDITIONAL_UPDATE
+[+00050.904 ms] [W1] CONDITIONAL_UPDATE
+[+00053.730 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00071.626 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00106.456 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=10 ===
+[+00000.009 ms] [MAIN] BEFORE stock=1
+[+00045.687 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00046.098 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00046.310 ms] [W2] CONDITIONAL_UPDATE
+[+00046.690 ms] [W1] CONDITIONAL_UPDATE
+[+00049.224 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00055.381 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00120.488 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=11 ===
+[+00000.008 ms] [MAIN] BEFORE stock=1
+[+00029.825 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00030.391 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00030.538 ms] [W2] CONDITIONAL_UPDATE
+[+00030.960 ms] [W1] CONDITIONAL_UPDATE
+[+00033.438 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00061.829 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00092.950 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=12 ===
+[+00000.008 ms] [MAIN] BEFORE stock=1
+[+00041.405 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00041.739 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00041.915 ms] [W2] CONDITIONAL_UPDATE
+[+00042.290 ms] [W1] CONDITIONAL_UPDATE
+[+00044.371 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00061.524 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00107.509 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=13 ===
+[+00000.008 ms] [MAIN] BEFORE stock=1
+[+00038.160 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00038.836 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00039.029 ms] [W2] CONDITIONAL_UPDATE
+[+00039.389 ms] [W1] CONDITIONAL_UPDATE
+[+00041.895 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00047.010 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00077.813 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=14 ===
+[+00000.009 ms] [MAIN] BEFORE stock=1
+[+00036.144 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00036.507 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00036.688 ms] [W2] CONDITIONAL_UPDATE
+[+00037.071 ms] [W1] CONDITIONAL_UPDATE
+[+00039.598 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00055.182 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00098.430 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=15 ===
+[+00000.008 ms] [MAIN] BEFORE stock=1
+[+00046.088 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00046.534 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00046.725 ms] [W2] CONDITIONAL_UPDATE
+[+00047.162 ms] [W1] CONDITIONAL_UPDATE
+[+00049.186 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00053.805 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00081.395 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=16 ===
+[+00000.008 ms] [MAIN] BEFORE stock=1
+[+00044.793 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00045.149 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00045.329 ms] [W2] CONDITIONAL_UPDATE
+[+00045.670 ms] [W1] CONDITIONAL_UPDATE
+[+00047.966 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00076.299 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00105.654 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=17 ===
+[+00000.008 ms] [MAIN] BEFORE stock=1
+[+00021.673 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00021.994 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00022.102 ms] [W2] CONDITIONAL_UPDATE
+[+00022.540 ms] [W1] CONDITIONAL_UPDATE
+[+00024.567 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00029.201 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00081.400 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=18 ===
+[+00000.007 ms] [MAIN] BEFORE stock=1
+[+00042.407 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00042.775 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00042.887 ms] [W2] CONDITIONAL_UPDATE
+[+00043.188 ms] [W1] CONDITIONAL_UPDATE
+[+00045.518 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00050.528 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00107.360 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=19 ===
+[+00000.007 ms] [MAIN] BEFORE stock=1
+[+00042.903 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00043.246 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00043.368 ms] [W2] CONDITIONAL_UPDATE
+[+00043.706 ms] [W1] CONDITIONAL_UPDATE
+[+00045.666 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00065.002 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00110.529 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}
+
+=== mongodb safe repetition=20 ===
+[+00000.009 ms] [MAIN] BEFORE stock=1
+[+00022.987 ms] [W1] CONNECTED connection_model=shared MongoClient pool
+[+00023.331 ms] [W2] CONNECTED connection_model=shared MongoClient pool
+[+00023.469 ms] [W2] CONDITIONAL_UPDATE
+[+00023.843 ms] [W1] CONDITIONAL_UPDATE
+[+00025.827 ms] [W2] RESERVED changed_count=1, matched_count=1
+[+00049.867 ms] [W1] OUT_OF_STOCK changed_count=0, matched_count=0
+[+00096.732 ms] [MAIN] AFTER stock=0
+SUMMARY {"stock_before": 1, "stock_after": 0, "success_count": 1, "out_of_stock_count": 1, "error_count": 0, "unknown_outcome_count": 0, "invariant_pass": true, "scenario_pass": true}

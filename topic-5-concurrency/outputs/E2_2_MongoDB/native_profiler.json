@@ -1,0 +1,452 @@
+[
+  {
+    "op": "update",
+    "ns": "dbms_concurrency.b2_products",
+    "command": {
+      "q": {
+        "_id": 1,
+        "stock": {
+          "$gte": 1
+        }
+      },
+      "u": {
+        "$inc": {
+          "stock": -1
+        }
+      },
+      "multi": false,
+      "upsert": false,
+      "comment": "B2:detect:A"
+    },
+    "keysExamined": 1,
+    "docsExamined": 1,
+    "nMatched": 1,
+    "nModified": 1,
+    "nUpserted": 0,
+    "keysInserted": 0,
+    "keysDeleted": 0,
+    "numYield": 0,
+    "planCacheShapeHash": "A2AE8844",
+    "queryHash": "A2AE8844",
+    "planCacheKey": "7F1E30A5",
+    "locks": {
+      "Database": {
+        "acquireCount": {
+          "w": 1
+        }
+      },
+      "Collection": {
+        "acquireCount": {
+          "w": 1
+        }
+      }
+    },
+    "flowControl": {
+      "acquireCount": 2
+    },
+    "readConcern": {
+      "level": "snapshot",
+      "provenance": "clientSupplied"
+    },
+    "storage": {
+      "data": {
+        "txnBytesDirty": 128
+      }
+    },
+    "cpuNanos": 5263600,
+    "millis": 5,
+    "planSummary": "IXSCAN { _id: 1 }",
+    "planningTimeMicros": 2738,
+    "execStats": {
+      "isCached": false,
+      "stage": "UPDATE",
+      "nReturned": 0,
+      "executionTimeMillisEstimate": 5,
+      "works": 1,
+      "advanced": 0,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nMatched": 1,
+      "nWouldModify": 1,
+      "nWouldUpsert": 0,
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "stock": {
+            "$gte": 1
+          }
+        },
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 0,
+        "docsExamined": 1,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 0,
+          "keyPattern": {
+            "_id": 1
+          },
+          "indexName": "_id_",
+          "isMultiKey": false,
+          "isUnique": true,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "_id": [
+              "[1, 1]"
+            ]
+          },
+          "keysExamined": 1,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    },
+    "ts": {
+      "$date": "2026-10-26T11:38:27.479Z"
+    },
+    "client": "172.19.0.1",
+    "allUsers": [
+      {
+        "user": "dbms_user",
+        "db": "dbms_concurrency"
+      }
+    ],
+    "user": "dbms_user@dbms_concurrency"
+  },
+  {
+    "op": "update",
+    "ns": "dbms_concurrency.b2_products",
+    "command": {
+      "q": {
+        "_id": 2,
+        "stock": {
+          "$gte": 1
+        }
+      },
+      "u": {
+        "$inc": {
+          "stock": -1
+        }
+      },
+      "multi": false,
+      "upsert": false,
+      "comment": "B2:detect:B"
+    },
+    "keysExamined": 1,
+    "docsExamined": 1,
+    "nMatched": 1,
+    "nModified": 1,
+    "nUpserted": 0,
+    "keysInserted": 0,
+    "keysDeleted": 0,
+    "numYield": 0,
+    "planCacheShapeHash": "A2AE8844",
+    "queryHash": "A2AE8844",
+    "planCacheKey": "7F1E30A5",
+    "locks": {
+      "Database": {
+        "acquireCount": {
+          "w": 1
+        }
+      },
+      "Collection": {
+        "acquireCount": {
+          "w": 1
+        }
+      }
+    },
+    "flowControl": {
+      "acquireCount": 2
+    },
+    "readConcern": {
+      "level": "snapshot",
+      "provenance": "clientSupplied"
+    },
+    "storage": {
+      "data": {
+        "txnBytesDirty": 128
+      }
+    },
+    "cpuNanos": 283400,
+    "millis": 0,
+    "planSummary": "IXSCAN { _id: 1 }",
+    "planningTimeMicros": 129,
+    "execStats": {
+      "isCached": false,
+      "stage": "UPDATE",
+      "nReturned": 0,
+      "executionTimeMillisEstimate": 0,
+      "works": 1,
+      "advanced": 0,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nMatched": 1,
+      "nWouldModify": 1,
+      "nWouldUpsert": 0,
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "stock": {
+            "$gte": 1
+          }
+        },
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 0,
+        "docsExamined": 1,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 0,
+          "keyPattern": {
+            "_id": 1
+          },
+          "indexName": "_id_",
+          "isMultiKey": false,
+          "isUnique": true,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "_id": [
+              "[2, 2]"
+            ]
+          },
+          "keysExamined": 1,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    },
+    "ts": {
+      "$date": "2026-10-26T11:38:27.484Z"
+    },
+    "client": "172.19.0.1",
+    "allUsers": [
+      {
+        "user": "dbms_user",
+        "db": "dbms_concurrency"
+      }
+    ],
+    "user": "dbms_user@dbms_concurrency"
+  },
+  {
+    "op": "update",
+    "ns": "dbms_concurrency.b2_products",
+    "command": {
+      "q": {
+        "_id": 2,
+        "stock": {
+          "$gte": 1
+        }
+      },
+      "u": {
+        "$inc": {
+          "stock": -1
+        }
+      },
+      "multi": false,
+      "upsert": false,
+      "comment": "B2:detect:A"
+    },
+    "writeConflicts": 1,
+    "numYield": 0,
+    "planCacheShapeHash": "A2AE8844",
+    "queryHash": "A2AE8844",
+    "planCacheKey": "7F1E30A5",
+    "locks": {},
+    "flowControl": {
+      "acquireCount": 2
+    },
+    "readConcern": {
+      "level": "snapshot",
+      "provenance": "clientSupplied"
+    },
+    "storage": {},
+    "ok": 0.0,
+    "errMsg": "Caused by :: Write conflict during plan execution and yielding is disabled. :: Please retry your operation or multi-document transaction.",
+    "errName": "WriteConflict",
+    "errCode": 112,
+    "cpuNanos": 2329300,
+    "millis": 2,
+    "planSummary": "IXSCAN { _id: 1 }",
+    "planningTimeMicros": 306,
+    "ts": {
+      "$date": "2026-10-26T11:38:27.489Z"
+    },
+    "client": "172.19.0.1",
+    "allUsers": [
+      {
+        "user": "dbms_user",
+        "db": "dbms_concurrency"
+      }
+    ],
+    "user": "dbms_user@dbms_concurrency"
+  },
+  {
+    "op": "update",
+    "ns": "dbms_concurrency.b2_products",
+    "command": {
+      "q": {
+        "_id": 1,
+        "stock": {
+          "$gte": 1
+        }
+      },
+      "u": {
+        "$inc": {
+          "stock": -1
+        }
+      },
+      "multi": false,
+      "upsert": false,
+      "comment": "B2:detect:B"
+    },
+    "keysExamined": 1,
+    "docsExamined": 1,
+    "nMatched": 1,
+    "nModified": 1,
+    "nUpserted": 0,
+    "keysInserted": 0,
+    "keysDeleted": 0,
+    "numYield": 0,
+    "planCacheShapeHash": "A2AE8844",
+    "queryHash": "A2AE8844",
+    "planCacheKey": "7F1E30A5",
+    "locks": {},
+    "flowControl": {
+      "acquireCount": 2
+    },
+    "readConcern": {
+      "level": "snapshot",
+      "provenance": "clientSupplied"
+    },
+    "storage": {
+      "data": {
+        "txnBytesDirty": 128
+      }
+    },
+    "cpuNanos": 892900,
+    "millis": 0,
+    "planSummary": "IXSCAN { _id: 1 }",
+    "planningTimeMicros": 259,
+    "execStats": {
+      "isCached": false,
+      "stage": "UPDATE",
+      "nReturned": 0,
+      "executionTimeMillisEstimate": 0,
+      "works": 1,
+      "advanced": 0,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 1,
+      "nMatched": 1,
+      "nWouldModify": 1,
+      "nWouldUpsert": 0,
+      "inputStage": {
+        "stage": "FETCH",
+        "filter": {
+          "stock": {
+            "$gte": 1
+          }
+        },
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 0,
+        "docsExamined": 1,
+        "alreadyHasObj": 0,
+        "inputStage": {
+          "stage": "IXSCAN",
+          "nReturned": 1,
+          "executionTimeMillisEstimate": 0,
+          "works": 1,
+          "advanced": 1,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 0,
+          "keyPattern": {
+            "_id": 1
+          },
+          "indexName": "_id_",
+          "isMultiKey": false,
+          "isUnique": true,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+            "_id": [
+              "[1, 1]"
+            ]
+          },
+          "keysExamined": 1,
+          "seeks": 1,
+          "dupsTested": 0,
+          "dupsDropped": 0
+        }
+      }
+    },
+    "ts": {
+      "$date": "2026-10-26T11:38:27.504Z"
+    },
+    "client": "172.19.0.1",
+    "allUsers": [
+      {
+        "user": "dbms_user",
+        "db": "dbms_concurrency"
+      }
+    ],
+    "user": "dbms_user@dbms_concurrency"
+  }
+]

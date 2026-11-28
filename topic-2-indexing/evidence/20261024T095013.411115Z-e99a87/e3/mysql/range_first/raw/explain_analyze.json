@@ -1,0 +1,5 @@
+[
+  {
+    "EXPLAIN": "-> Limit: 50 row(s)  (cost=6830 rows=50) (actual time=28.9..28.9 rows=50 loops=1)\n    -> Sort: products.created_at DESC, limit input to 50 row(s) per chunk  (cost=6830 rows=15178) (actual time=28.9..28.9 rows=50 loops=1)\n        -> Index range scan on products using bench_0 over (category = 'Electronics' AND 100.00 <= price <= 900.00), with index condition: ((products.category = 'Electronics') and (products.price between 100.00 and 900.00))  (cost=6830 rows=15178) (actual time=0.0644..24 rows=7997 loops=1)\n"
+  }
+]
