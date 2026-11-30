@@ -68,6 +68,9 @@ Các tùy chọn trong Menu:
 # Chạy một Topic ở chế độ Full Benchmark (đầy đủ số lượt lặp như trong báo cáo)
 .\run_demo.ps1 5 -FullBenchmark
 
+# Chạy đủ E1-E7 và E5b/E6b của Topic 2
+.\run_demo.ps1 2 -FullBenchmark
+
 # Dọn sạch toàn bộ Docker containers & volumes của cả 5 Topics
 .\run_demo.ps1 clean
 ```
@@ -115,6 +118,10 @@ Dưới đây là danh sách các bài test mặc định được `run_demo.ps1
   3. **Thực nghiệm E3 (`live_demo.ps1 3` — Bảng 3.5 & C.5)**: Truy vấn lọc khoảng giá `100..900` trong một `category` kết hợp sắp xếp `created_at DESC LIMIT 50`. Đối chiếu thứ tự cột `(category, price, created_at)` (phải đọc 7.997 keys rồi `SORT`) với `(category, created_at, price)` (tuân theo quy tắc ESR, bỏ bước `SORT`, dừng sớm sau 57 keys).
   4. **Thực nghiệm E4 (`live_demo.ps1 4` — Trọng tâm chính văn, Bảng 3.6)**: **Covering Index** khi truy vấn lấy `name, price` của danh mục `'Books'`. Đối chiếu index `(category, price)` với index bao phủ `(category, price, name)`: MySQL chuyển sang `Using index` (`Covering index lookup`), MongoDB chuyển sang `PROJECTION_COVERED` (loại bỏ hoàn toàn stage `FETCH`, `totalDocsExamined = 0`).
   5. **Thực nghiệm E7 (`live_demo.ps1 7` — Bảng 3.5 & C.10)**: Tìm các sản phẩm chứa phần tử `'gaming'` trong mảng `tags` (19.981 sản phẩm). Đối chiếu quét tuần tự với **Multi-Valued Index** (`CAST(tags AS CHAR(32) ARRAY)`) trên MySQL và **Multikey Index** (`isMultiKey = true`) trên MongoDB.
+
+Ở chế độ `-FullBenchmark`, Topic 2 gọi `benchmark/bench.py full` để đo **E1–E7 rồi E5b/E6b**. E5b chạy 10 block mỗi DBMS với thứ tự cấu hình xáo theo seed cố định. E6b so sánh plan tự nhiên và quét ép ở bốn mức độ chọn lọc. Kết quả mới được lưu trong các thư mục riêng dưới `topic-2-indexing/benchmark/results/`.
+
+Phần Topic 2 được đồng bộ từ [topic-2-indexing tại commit `94e2ab1`](https://github.com/tiennam-nguyen/topic-2-indexing/tree/94e2ab1aeda47b2e0ffab49a5f9e60c784ecc503). Xem [kết quả thực nghiệm đầy đủ](topic-2-indexing/README.md) và [kịch bản trình chiếu](topic-2-indexing/presentation/README.md).
 
 ---
 
