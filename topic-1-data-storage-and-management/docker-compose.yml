@@ -1,11 +1,11 @@
 services:
   mysql:
-    image: mysql:8.0
+    image: mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
     container_name: bench_mysql
     environment:
       MYSQL_ROOT_PASSWORD: mysqlpassword
     ports:
-      - "3306:3306"
+      - "127.0.0.1:${TOPIC_MYSQL_PORT:-3306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
@@ -15,7 +15,7 @@ services:
       retries: 10
 
   mongo:
-    image: mongo:7.0
+    image: mongo:7.0@sha256:41e8195b2791692695e1dc9bd21cd51d0a3af05fff8ace9304a5c1acf94f1ae1
     container_name: bench_mongo
     ports:
       - "27017:27017"

@@ -1,5 +1,6 @@
 """Compare matching workloads and record fetch-all latency."""
 import argparse
+import os
 from collections import Counter
 import csv
 from datetime import datetime
@@ -196,6 +197,7 @@ def main():
     with MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000) as client:
         with mysql.connector.connect(
             host='127.0.0.1', user='root', password='rootpass',
+            port=int(os.environ.get('TOPIC_MYSQL_PORT', '3306')),
             database='ecommerce', connection_timeout=5,
         ) as connection:
             benchmark(connection, client.ecommerce, args)

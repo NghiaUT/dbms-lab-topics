@@ -1,4 +1,5 @@
 # common.py
+import os
 import random, time
 from datetime import datetime
 from decimal import Decimal
@@ -40,7 +41,7 @@ def generate_random_data():
             total_amount=total, items=items))
     return customers, products, orders
 
-MYSQL_CFG = dict(host="localhost", user="root", password="mysqlpassword")
+MYSQL_CFG = dict(host="localhost", port=int(os.environ.get('TOPIC_MYSQL_PORT', '3306')), user="root", password="mysqlpassword")
 MONGO_URI = "mongodb://localhost:27017"
 
 def ms(t0): return round((time.perf_counter() - t0) * 1000, 1)

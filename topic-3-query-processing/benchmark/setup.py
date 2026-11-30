@@ -1,4 +1,5 @@
 import argparse, random, datetime
+import os
 import mysql.connector
 from pymongo import MongoClient
 from indexes import MONGO_URI, add_mongo_indexes
@@ -12,7 +13,7 @@ if a.orders < 1:
 random.seed(42)
 mc=MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
 mc.admin.command('ping')
-my=mysql.connector.connect(host='127.0.0.1',user='root',password='rootpass',database='ecommerce',connection_timeout=5)
+my=mysql.connector.connect(host='127.0.0.1',port=int(os.environ.get('TOPIC_MYSQL_PORT','3306')),user='root',password='rootpass',database='ecommerce',connection_timeout=5)
 cu=my.cursor()
 cu.execute('SET FOREIGN_KEY_CHECKS=0')
 for table in ('order_items','orders','products','customers'): cu.execute('DROP TABLE IF EXISTS '+table)
