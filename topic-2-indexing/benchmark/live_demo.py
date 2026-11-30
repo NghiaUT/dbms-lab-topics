@@ -4,7 +4,6 @@ import json
 import re
 import sys
 from decimal import Decimal
-from time import perf_counter
 
 from bench import Engines, up
 from read_specs import EXPECTED_ROWS, MVI_EXPRESSION, MVI_SESSION_SQL, READ_SPECS, index_keys
@@ -14,13 +13,6 @@ PRESETS = {'core': (1, 3, 4, 7), 'tight': (1, 4, 7)}
 ENGINES = ('mysql', 'mongodb')
 TITLES = {1: 'Tìm một SKU', 2: 'Index đơn và index ghép', 3: 'Thứ tự cột trong index ghép',
           4: 'Covering index', 7: 'Index trên phần tử của mảng'}
-TAKEAWAYS = {
-    1: 'SKU định danh một sản phẩm. So đường quét toàn bộ với bước tra cứu SKU ở hai plan.',
-    2: 'Trong cùng category, thêm price vào index giúp giới hạn khoảng key cần đọc.',
-    3: 'Ưu tiên ngày giúp dừng sớm cho truy vấn top-50 này. Với truy vấn khác, khoảng giá có thể quan trọng hơn.',
-    4: 'Hai plan có thể cùng tra index cho Books. Thêm name giúp trả đủ cột từ index.',
-    7: 'MySQL cần biểu thức MVI cho mảng JSON. MongoDB lập index tags thông thường và nhận diện mảng tự động.',
-}
 ACTUAL = re.compile(r'\(actual time=[^ ]+ rows=(\d+(?:\.\d+)?(?:e[+-]?\d+)?) loops=(\d+)\)', re.I)
 ROOT_TIME = re.compile(r'\(actual time=[^ ]+\.\.(\d+(?:\.\d+)?(?:e[+-]?\d+)?) rows=[^ ]+ loops=1\)', re.I)
 CASE_LABELS = {
@@ -190,6 +182,53 @@ def assert_owned(e, engine):
         raise RuntimeError(f'{engine}: refusing to change non-benchmark indexes: {sorted(foreign)}')
 
 
+def format_index_state(engine, indexes):
+    """Format observed secondary/benchmark indexes, excluding PRIMARY and _id_."""
+    if engine == 'mysql':
+        grouped = {}
+        for pos, row in enumerate(indexes):
+            name = row.get('Key_name')
+            if not name or name == 'PRIMARY':
+                continue
+            grouped.setdefault(name, []).append((int(row.get('Seq_in_index') or 0), pos, row))
+        if not grouped:
+            return 'none'
+        rendered = []
+        for name in sorted(grouped):
+            parts = []
+            for _, _, row in sorted(grouped[name], key=lambda item: (item[0], item[1])):
+                expr = row.get('Column_name') or row.get('Expression')
+                if not expr:
+                    continue
+                part = str(expr).strip()
+                if row.get('Collation') == 'D':
+                    part += ' DESC'
+                parts.append(part)
+            rendered.append(f"{name}({', '.join(parts)})" if parts else name)
+        return '; '.join(rendered)
+
+    rendered = []
+    for idx in sorted((i for i in indexes if i.get('name') and i.get('name') != '_id_'), key=lambda i: i['name']):
+        key = idx.get('key') or {}
+        items = key.items() if hasattr(key, 'items') else key
+        parts = []
+        for field, direction in items:
+            if direction == -1:
+                parts.append(f'{field} DESC')
+            elif direction == 1:
+                parts.append(str(field))
+            else:
+                parts.append(f'{field} {direction}')
+        name = idx['name']
+        rendered.append(f"{name}({', '.join(parts)})" if parts else name)
+    return '; '.join(rendered) if rendered else 'none'
+
+
+def index_state(e, engine):
+    """Read and format the actual secondary-index state currently active in the DB."""
+    return format_index_state(engine, e.indexes(engine))
+
+
 def show_plan(number, engine, obs, plans, raw):
     print(compact(number, engine, obs), flush=True)
     if raw:
@@ -204,7 +243,7 @@ def show_plan(number, engine, obs, plans, raw):
 
 def present(e, number, engines, *, raw=False, step=False):
     sql, find, cases = READ_SPECS[number]
-    print(f'\nE{number} | {TITLES[number]} | Hai cấu hình cùng trả {EXPECTED_ROWS[number]:,}', flush=True)
+    print(f'\nE{number} | {TITLES[number]}', flush=True)
     for engine in engines:
         print(f'\n{"MySQL" if engine == "mysql" else "MongoDB"}', flush=True)
         print('  ' + (sql if engine == 'mysql' else json.dumps(mongo_query(find), ensure_ascii=False)), flush=True)
@@ -221,6 +260,7 @@ def present(e, number, engines, *, raw=False, step=False):
             label = CASE_LABELS[name]
             print(f'{"A" if offset == 0 else "B"}. {label} [{order or "không có index phụ"}]', flush=True)
             e.configure(engine, keys)
+            print(f'  DB index state: {index_state(e, engine)}', flush=True)
             if engine == 'mysql':
                 explain = e.q('EXPLAIN ' + sql)
                 analyzed = e.q('EXPLAIN ANALYZE ' + sql)
@@ -233,8 +273,8 @@ def present(e, number, engines, *, raw=False, step=False):
             show_plan(number, engine, obs, plans, raw)
             results.append(obs)
         a, b = results
-        timer = 'EXPLAIN ANALYZE, iterator gốc' if engine == 'mysql' else 'executionStats.executionTimeMillis'
-        print(f"  Thời gian plan (một lượt, {timer})  A {shown(a['plan_ms'])} ms → B {shown(b['plan_ms'])} ms", flush=True)
+        timer = 'EXPLAIN ANALYZE' if engine == 'mysql' else 'executionStats.executionTimeMillis'
+        print(f"  Thời gian thực thi DBMS (1 lượt, {timer}): A {shown(a['plan_ms'])} ms → B {shown(b['plan_ms'])} ms", flush=True)
         if number == 3 and not a['sort'] and b['sort']:
             if engine == 'mongodb':
                 print(f"  A đọc theo ngày và kiểm tra giá trên index, dừng khi đủ 50 ({shown(a['keys'])} key).")
@@ -243,7 +283,6 @@ def present(e, number, engines, *, raw=False, step=False):
                     print(f"  B chỉ FETCH sau khi sort và chọn top 50, nên đọc {shown(b['docs'])} document.")
             else:
                 print('  A đã đi theo ngày mới nhất. B lọc theo giá trước rồi sort vì ngày chỉ có thứ tự bên trong từng giá.')
-    print(f'Điểm cần nói: {TAKEAWAYS[number]}', flush=True)
 
 
 def sanity(e):
@@ -256,7 +295,6 @@ def sanity(e):
 
 
 def main(argv=None):
-    start = perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['doctor', 'prepare', 'dataset', *PRESETS, *map(str, READ_SPECS)])
     parser.add_argument('--engine', choices=['both', *ENGINES], default='both')
@@ -299,7 +337,6 @@ def main(argv=None):
     finally:
         if e is not None:
             e.close()
-    print(f'Demo elapsed: {perf_counter() - start:.2f} s', flush=True)
     return 0
 
 

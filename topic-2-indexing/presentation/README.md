@@ -42,7 +42,7 @@ Mở Docker Desktop và PowerShell ở thư mục clone. Tăng cỡ chữ, đón
 .\benchmark\live_demo.ps1 dataset
 ```
 
-**E1 · Tìm một SKU.** Cùng trả đúng một sản phẩm. Chỉ vào MySQL `ALL → ref` và MongoDB `COLLSCAN → IXSCAN`, từ 100.000 document xuống một document. `bench_0` là tên index được tạo lại cho cấu hình đang hiện. Dòng A/B cho biết nó chứa cột nào.
+**E1 · Tìm một SKU.** Cùng trả đúng một sản phẩm. Chỉ vào MySQL `ALL → ref` và MongoDB `COLLSCAN → IXSCAN`, từ 100.000 document xuống một document. `bench_0` là tên index được tạo lại cho cấu hình đang hiện; dòng `DB index state` đọc lại trực tiếp trạng thái index phụ thực tế từ DBMS ngay sau khi cấu hình mỗi phương án A/B.
 
 ```powershell
 .\benchmark\live_demo.ps1 1
@@ -66,7 +66,7 @@ Mở Docker Desktop và PowerShell ở thư mục clone. Tăng cỡ chữ, đón
 .\benchmark\live_demo.ps1 7
 ```
 
-Mỗi lệnh hiện thời gian A → B **trong từng DBMS** từ một lượt plan. Khi thuyết trình, dùng đường truy cập, số key/document và bước SORT/FETCH để giải thích cơ chế. Dùng `core` để diễn tập bốn bài liền, hoặc `tight` để thu gọn còn E1 → E4 → E7.
+Mỗi trạng thái A/B in thêm dòng `DB index state` đọc lại trực tiếp từ DB, và dòng `Thời gian thực thi DBMS` A → B **trong từng DBMS** là thời gian thực thi của một lượt executing-plan (không phải trung vị benchmark). Khi thuyết trình, luôn dùng đường truy cập, số key/document và bước SORT/FETCH để giải thích cơ chế trước khi nhìn thời gian. Dùng `core` để diễn tập bốn bài liền, hoặc `tight` để thu gọn còn E1 → E4 → E7.
 
 ## 3. Khi giảng viên muốn xem thêm
 

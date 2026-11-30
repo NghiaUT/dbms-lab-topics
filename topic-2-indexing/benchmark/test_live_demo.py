@@ -2,7 +2,7 @@
 import io
 import unittest
 from contextlib import redirect_stdout
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 import bench
 import live_demo as live
@@ -46,6 +46,13 @@ class PresentationContracts(unittest.TestCase):
             e = Mock()
             e.q.side_effect = lambda sql: mysql_tree(1) if sql.startswith('EXPLAIN ANALYZE ') else [{'type': 'ALL', 'Extra': 'RAW PLAN MARKER'}]
             e.mongo.command.return_value = mongo_plan({'stage': 'COLLSCAN'}, docs=100000, keys=0)
+            e.indexes.side_effect = [
+                [{'Key_name': 'PRIMARY', 'Seq_in_index': 1, 'Column_name': 'id', 'Collation': 'A', 'Expression': None}],
+                [{'Key_name': 'PRIMARY', 'Seq_in_index': 1, 'Column_name': 'id', 'Collation': 'A', 'Expression': None},
+                 {'Key_name': 'bench_0', 'Seq_in_index': 1, 'Column_name': 'sku', 'Collation': 'A', 'Expression': None}],
+                [{'name': '_id_', 'key': {'_id': 1}}],
+                [{'name': '_id_', 'key': {'_id': 1}}, {'name': 'bench_0', 'key': {'sku': 1}}],
+            ]
             with patch.object(bench, 'read_case', side_effect=AssertionError('benchmark path')), patch.object(bench, 'run_experiment', side_effect=AssertionError('benchmark path')), redirect_stdout(io.StringIO()) as out:
                 live.present(e, 1, live.ENGINES, raw=raw)
             return e, out.getvalue()
@@ -56,12 +63,21 @@ class PresentationContracts(unittest.TestCase):
         self.assertEqual([call.args for call in compact.q.call_args_list], [('EXPLAIN ' + sql,), ('EXPLAIN ANALYZE ' + sql,)] * 2)
         self.assertEqual(compact.mongo.command.call_count, 2)
         self.assertEqual(compact.configure.call_count, 4)
+        self.assertEqual(compact.indexes.call_args_list, [call('mysql'), call('mysql'), call('mongodb'), call('mongodb')])
         self.assertEqual(compact.q.call_args_list, raw.q.call_args_list)
         self.assertEqual(compact.mongo.command.call_args_list, raw.mongo.command.call_args_list)
         self.assertNotIn('RAW PLAN MARKER', output)
         self.assertNotIn('queryPlanner', output)
-        self.assertLessEqual(len(output.splitlines()), 20)
-        self.assertIn('A 1 ms → B 1 ms', output)
+        self.assertNotIn('Điểm cần nói', output)
+        self.assertNotIn('Demo elapsed', output)
+        self.assertNotIn('Thời gian plan', output)
+        self.assertNotIn('Hai cấu hình cùng trả', output)
+        self.assertLessEqual(len(output.splitlines()), 23)
+        self.assertIn('E1 | Tìm một SKU', output)
+        self.assertIn('DB index state: none', output)
+        self.assertIn('DB index state: bench_0(sku)', output)
+        self.assertIn('Thời gian thực thi DBMS (1 lượt, EXPLAIN ANALYZE): A 1 ms → B 1 ms', output)
+        self.assertIn('Thời gian thực thi DBMS (1 lượt, executionStats.executionTimeMillis):', output)
         self.assertIn('không dùng index', output)
         self.assertIn('RAW PLAN MARKER', raw_output)
         self.assertIn('queryPlanner', raw_output)
@@ -101,17 +117,27 @@ class PresentationContracts(unittest.TestCase):
     def test_e7_mysql_session_collation_and_mvi(self):
         e = Mock()
         e.q.side_effect = lambda sql: mysql_tree(19981) if sql.startswith('EXPLAIN ANALYZE ') else [{'type': 'ref'}]
-        with redirect_stdout(io.StringIO()):
+        e.indexes.side_effect = [
+            [{'Key_name': 'PRIMARY', 'Seq_in_index': 1, 'Column_name': 'id', 'Collation': 'A', 'Expression': None}],
+            [{'Key_name': 'PRIMARY', 'Seq_in_index': 1, 'Column_name': 'id', 'Collation': 'A', 'Expression': None},
+             {'Key_name': 'bench_0', 'Seq_in_index': 1, 'Column_name': None, 'Collation': 'A',
+              'Expression': "cast(`tags` as char(32) array)"}],
+        ]
+        with redirect_stdout(io.StringIO()) as out:
             live.present(e, 7, ('mysql',))
         self.assertEqual(e.q.call_args_list[0].args, ('SET NAMES utf8mb4 COLLATE utf8mb4_0900_bin',))
         self.assertEqual(e.configure.call_args_list[1].args, ('mysql', ['(CAST(tags AS CHAR(32) ARRAY))']))
+        self.assertIn('DB index state: none', out.getvalue())
+        self.assertIn('DB index state: bench_0(cast(`tags` as char(32) array))', out.getvalue())
 
     def test_mismatch_stops_before_next_state(self):
         e = Mock()
+        e.indexes.return_value = [{'name': '_id_', 'key': {'_id': 1}}]
         e.mongo.command.return_value = mongo_plan({'stage': 'COLLSCAN'}, returned=2)
         with redirect_stdout(io.StringIO()), self.assertRaisesRegex(RuntimeError, 'expected 1'):
             live.present(e, 1, ('mongodb',))
         e.configure.assert_called_once()
+        e.indexes.assert_called_once_with('mongodb')
 
     def test_preflight_rejects_unowned_index_without_mutation(self):
         e = Mock()
@@ -122,10 +148,11 @@ class PresentationContracts(unittest.TestCase):
 
     def test_core_checks_once_and_never_resets(self):
         e = Mock()
-        with patch.object(live, 'Engines', return_value=e), patch.object(live, 'sanity', return_value=(100000, 100000)) as sanity, patch.object(live, 'assert_owned'), patch.object(live, 'present') as present, patch.object(live, 'up') as up, redirect_stdout(io.StringIO()):
+        with patch.object(live, 'Engines', return_value=e), patch.object(live, 'sanity', return_value=(100000, 100000)) as sanity, patch.object(live, 'assert_owned'), patch.object(live, 'present') as present, patch.object(live, 'up') as up, redirect_stdout(io.StringIO()) as out:
             self.assertEqual(live.main(['core']), 0)
         sanity.assert_called_once_with(e)
         self.assertEqual([c.args[1] for c in present.call_args_list], [1, 3, 4, 7])
+        self.assertNotIn('Demo elapsed', out.getvalue())
         e.reset.assert_not_called()
         up.assert_not_called()
 
@@ -134,10 +161,80 @@ class PresentationContracts(unittest.TestCase):
         e.q.side_effect = [[], [{'version': '8.4.13'}]]
         e.mongo.list_collection_names.return_value = []
         e.client.server_info.return_value = {'version': '8.0.34'}
-        with patch.object(live, 'Engines', return_value=e), patch.object(live, 'sanity', return_value=(100000, 100000)), patch.object(live, 'up') as up, redirect_stdout(io.StringIO()):
+        with patch.object(live, 'Engines', return_value=e), patch.object(live, 'sanity', return_value=(100000, 100000)), patch.object(live, 'up') as up, redirect_stdout(io.StringIO()) as out:
             self.assertEqual(live.main(['prepare']), 0)
         up.assert_called_once()
         e.reset.assert_called_once()
+        self.assertNotIn('Demo elapsed', out.getvalue())
+
+    def test_index_state_mysql_formatting(self):
+        primary = {'Key_name': 'PRIMARY', 'Seq_in_index': 1, 'Column_name': 'id', 'Collation': 'A', 'Expression': None}
+        self.assertEqual(live.format_index_state('mysql', [primary]), 'none')
+        self.assertEqual(
+            live.format_index_state('mysql', [primary, {'Key_name': 'bench_0', 'Seq_in_index': 1, 'Column_name': 'sku', 'Collation': 'A', 'Expression': None}]),
+            'bench_0(sku)',
+        )
+        self.assertEqual(
+            live.format_index_state('mysql', [
+                primary,
+                {'Key_name': 'bench_0', 'Seq_in_index': 3, 'Column_name': 'price', 'Collation': 'A', 'Expression': None},
+                {'Key_name': 'bench_0', 'Seq_in_index': 1, 'Column_name': 'category', 'Collation': 'A', 'Expression': None},
+                {'Key_name': 'bench_0', 'Seq_in_index': 2, 'Column_name': 'created_at', 'Collation': 'D', 'Expression': None},
+            ]),
+            'bench_0(category, created_at DESC, price)',
+        )
+        self.assertEqual(
+            live.format_index_state('mysql', [primary, {'Key_name': 'bench_0', 'Seq_in_index': 1, 'Column_name': None, 'Collation': 'A', 'Expression': 'CAST(tags AS CHAR(32) ARRAY)'}]),
+            'bench_0(CAST(tags AS CHAR(32) ARRAY))',
+        )
+        self.assertEqual(
+            live.format_index_state('mysql', [primary, {'Key_name': 'bench_0', 'Seq_in_index': 1, 'Column_name': None, 'Collation': 'A', 'Expression': 'cast(`tags` as char(32) array)'}]),
+            'bench_0(cast(`tags` as char(32) array))',
+        )
+
+    def test_index_state_mongodb_formatting(self):
+        id_idx = {'name': '_id_', 'key': {'_id': 1}}
+        self.assertEqual(live.format_index_state('mongodb', [id_idx]), 'none')
+        self.assertEqual(live.format_index_state('mongodb', [id_idx, {'name': 'bench_0', 'key': {'sku': 1}}]), 'bench_0(sku)')
+        self.assertEqual(
+            live.format_index_state('mongodb', [id_idx, {'name': 'bench_0', 'key': {'category': 1, 'created_at': -1, 'price': 1}}]),
+            'bench_0(category, created_at DESC, price)',
+        )
+
+    def test_present_reads_observed_index_state_after_each_configure(self):
+        events = []
+
+        class RecordingEngines:
+            def configure(self, engine, keys):
+                events.append(('configure', engine, keys))
+
+            def indexes(self, engine):
+                events.append(('indexes', engine))
+                if engine == 'mysql':
+                    return [{'Key_name': 'PRIMARY', 'Seq_in_index': 1, 'Column_name': 'id', 'Collation': 'A', 'Expression': None},
+                            {'Key_name': 'bench_0', 'Seq_in_index': 1, 'Column_name': 'observed_col', 'Collation': 'A', 'Expression': None}]
+                return [{'name': '_id_', 'key': {'_id': 1}}, {'name': 'bench_0', 'key': {'observed_col': 1}}]
+
+            def q(self, sql):
+                events.append(('q', sql.split()[0]))
+                return mysql_tree(1) if sql.startswith('EXPLAIN ANALYZE ') else [{'type': 'ref', 'key': 'bench_0'}]
+
+            class mongo:
+                @staticmethod
+                def command(*args, **kwargs):
+                    events.append(('mongo', args[0]))
+                    return mongo_plan({'stage': 'IXSCAN', 'indexName': 'bench_0'}, docs=1, keys=1)
+
+        with redirect_stdout(io.StringIO()) as out:
+            live.present(RecordingEngines(), 1, live.ENGINES)
+
+        self.assertEqual(out.getvalue().count('DB index state: bench_0(observed_col)'), 4)
+        self.assertEqual(events, [
+            ('configure', 'mysql', []), ('indexes', 'mysql'), ('q', 'EXPLAIN'), ('q', 'EXPLAIN'),
+            ('configure', 'mysql', ['sku']), ('indexes', 'mysql'), ('q', 'EXPLAIN'), ('q', 'EXPLAIN'),
+            ('configure', 'mongodb', []), ('indexes', 'mongodb'), ('mongo', 'explain'),
+            ('configure', 'mongodb', [[('sku', 1)]]), ('indexes', 'mongodb'), ('mongo', 'explain'),
+        ])
 
     def test_interrupted_ddl_next_run_reconstructs_owned_indexes(self):
         e = object.__new__(bench.Engines)

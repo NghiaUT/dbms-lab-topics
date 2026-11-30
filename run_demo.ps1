@@ -227,6 +227,12 @@ function Invoke-Topic2 {
 
     Push-Location $Topic2Dir
     try {
+        if ($FullBenchmark) {
+            Write-Step "Chạy protocol đầy đủ E1-E7 và E5b/E6b (benchmark/bench.py full)..."
+            Invoke-Native -FilePath $py -Arguments @("-X", "utf8", "benchmark/bench.py", "full")
+            return
+        }
+
         Write-Step "1. Khởi động container (cổng 13306, 27018) và nạp 100.000 sản phẩm (live_demo.ps1 prepare)..."
         Invoke-Topic2Step "prepare"
         Invoke-Topic2Step "doctor"
