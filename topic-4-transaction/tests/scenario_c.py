@@ -406,11 +406,14 @@ def c3_run_mysql(o, cfg):
                 giu_cho=rsv, don_vuot=extra, dung=(n == rsv == stats["ok"]))
 
 
-@case("C3", "MySQL", "8 luồng x 100 đơn cùng mua sofa Lawson 240 tại Kho Bình Dương, tồn đúng 800",
-      "Cập nhật có điều kiện: 800/800, không thử lại, đơn thứ 801 bị từ chối. Version như app: không bán vượt, nhưng "
+@case("C3", "MySQL", "Nhiều luồng cùng mua sofa Lawson 240 tại Kho Bình Dương, tồn kho vừa đủ",
+      "Cập nhật có điều kiện: đủ số đơn dự kiến, không thử lại, đơn vượt tồn bị từ chối. Version như app: không bán vượt, nhưng "
       "nếu không thử lại thì nhiều đơn bị từ chối dù kho còn hàng.")
 def c3_my(ctx):
     o = ctx.opts
+    total = o.threads * o.per_thread
+    ctx.note(f"Cấu hình thực: {o.threads} luồng × {o.per_thread} đơn = {total} đơn; tồn ban đầu {total}; "
+             f"thử thêm đơn thứ {total + 1}; {o.reps} lần lặp.")
     rows = []
     for rep in range(o.reps):
         for cfg, label in rotate(MY_C3, rep):
@@ -421,7 +424,6 @@ def c3_my(ctx):
                          f"thử lại {r['thu_lai']:5} | từ chối {r['bi_tu_choi']:4} | đơn vượt: {r['don_vuot']}")
     write_csv(ctx, "C3-MY_raw.csv", rows)
     s = summarize(rows)
-    total = o.threads * o.per_thread
     for cfg, label in MY_C3:
         rr = [r for r in rows if r["config"] == cfg]
         extra = dict(retries_median=st.median(r["thu_lai"] for r in rr), retries_min=min(r["thu_lai"] for r in rr),
@@ -434,20 +436,22 @@ def c3_my(ctx):
     cond = [r for r in rows if r["config"] == "cond"]
     ver = [r for r in rows if r["config"] == "version_retry"]
     app = [r for r in rows if r["config"] == "version_app"]
-    ctx.check("Cập nhật có điều kiện: [đơn thành công, thử lại, đơn thứ 801] mọi lần",
+    ctx.check(f"Cập nhật có điều kiện: [đơn thành công, thử lại, đơn thứ {total + 1}] mọi lần",
               sorted({(r["don_thanh_cong"], r["thu_lai"], r["don_vuot"]) for r in cond}), [(total, 0, "OUT_OF_STOCK")])
-    ctx.check("Version + thử lại: đủ 800 đơn và đơn 801 bị từ chối mọi lần",
+    ctx.check(f"Version + thử lại: đủ {total} đơn và đơn {total + 1} bị từ chối mọi lần",
               all(r["don_thanh_cong"] == total and r["don_vuot"] == "OUT_OF_STOCK" for r in ver), True)
     ctx.check("Version như app, không thử lại: có đơn bị từ chối dù còn hàng", all(r["bi_tu_choi"] > 0 for r in app), True)
     ctx.check("Mọi lần: số đơn = số giữ chỗ (không bán vượt, không mất)", all(r["dung"] for r in rows), True)
 
 
-@case("C3", "MongoDB", "8 luồng x 100 đơn cùng mua sofa Lawson 240 tại Kho Bình Dương, tồn đúng 800",
-      "withTransaction tự thử lại khi WriteConflict: 800/800 đúng, đơn thứ 801 bị từ chối, nhưng nhiều lần thử lại.")
+@case("C3", "MongoDB", "Nhiều luồng cùng mua sofa Lawson 240 tại Kho Bình Dương, tồn kho vừa đủ",
+      "withTransaction tự thử lại khi WriteConflict: đủ số đơn dự kiến, đơn vượt tồn bị từ chối, nhưng nhiều lần thử lại.")
 def c3_mg(ctx):
     o = ctx.opts
     rows = []
     total = o.threads * o.per_thread
+    ctx.note(f"Cấu hình thực: {o.threads} luồng × {o.per_thread} đơn = {total} đơn; tồn ban đầu {total}; "
+             f"thử thêm đơn thứ {total + 1}; {o.reps} lần lặp.")
     for rep in range(o.reps):
         mg.reset()
         mg.db.inventory.update_one({"_id": "101:3"}, {"$set": {"qty_on_hand": total}})
@@ -498,7 +502,7 @@ def c3_mg(ctx):
     ctx.metric("txn_cond", {**s, **extra})
     ctx.log("-", f"TỔNG HỢP | trung vị {s['median']:.1f} [{s['min']:.1f}; {s['max']:.1f}] đơn/s | thử lại trung vị "
                  f"{extra['retries_median']} [{extra['retries_min']}; {extra['retries_max']}]")
-    ctx.check("Mọi lần: 800 đơn thành công và đơn 801 bị từ chối",
+    ctx.check(f"Mọi lần: {total} đơn thành công và đơn {total + 1} bị từ chối",
               all(r["don_thanh_cong"] == total and r["don_vuot"] == "OUT_OF_STOCK" for r in rows), True)
     ctx.check("Mọi lần có thử lại do WriteConflict", all(r["thu_lai"] > 0 for r in rows), True)
     ctx.check("Mọi lần: số đơn = số giữ chỗ", all(r["dung"] for r in rows), True)

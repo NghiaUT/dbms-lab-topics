@@ -1,18 +1,18 @@
 services:
   mysql:
-    image: mysql:8.4
+    image: mysql:8.4@sha256:76f0358884cb92d9a086d24e5671c38048d3fef40f2588703d73eb55392d6b69
     environment:
       MYSQL_ROOT_PASSWORD: rootpass
       MYSQL_DATABASE: ecommerce
       MYSQL_ROOT_HOST: "%"
-    ports: ["127.0.0.1:3306:3306"]
+    ports: ["127.0.0.1:${TOPIC_MYSQL_PORT:-3306}:3306"]
     volumes: [mysql_data:/var/lib/mysql]
     healthcheck:
       test: ["CMD-SHELL", "mysql -h 127.0.0.1 -uroot -prootpass ecommerce -e 'SELECT 1'"]
       interval: 5s
       retries: 30
   mongo:
-    image: mongo:8.0
+    image: mongo:8.0@sha256:4a4ab5d4834207389e0d7270fac988e21ffedccecba77991a552f755df229907
     ports: ["127.0.0.1:27017:27017"]
     volumes: [mongo_data:/data/db]
     healthcheck:

@@ -2,14 +2,14 @@
 
 Thư mục này chứa toàn bộ mã nguồn thực nghiệm cho **Chương 3 (So sánh hai DBMS theo từng Topic)** và **Phụ lục C.1–C.5** trong báo cáo Bài tập lớn Hệ Quản Trị Cơ Sở Dữ Liệu (HK261).
 
-Script điều phối tổng hợp [`run_demo.ps1`](./run_demo.ps1) được đặt tại thư mục gốc để giúp nhóm chạy demo trực tiếp từng Topic hoặc chạy liên tục nhiều Topic mà **không bị xung đột cổng mạng, RAM/Buffer Pool hay dữ liệu giữa các Topic**.
+Script điều phối tổng hợp [`run_demo.ps1`](./run_demo.ps1) giúp chạy từng Topic hoặc lần lượt nhiều Topic, kiểm tra cổng và dọn môi trường giữa các lượt. Lệnh `prepare` tải image và cài thư viện trước buổi trình bày.
 
 ---
 
 ## 1. Cấu trúc thư mục
 
 ```text
-topics/
+dbms-lab-topics/
 ├── run_demo.ps1                              # Script PowerShell điều phối chạy Demo tổng hợp (Menu + CLI)
 ├── README.md                                 # Tài liệu hướng dẫn sử dụng và danh mục các bài test mặc định
 ├── topic-1-data-storage-and-management/      # Topic 1: Lưu trữ, nén, ghi hàng loạt & thu hồi không gian
@@ -23,24 +23,28 @@ topics/
 
 ## 2. Yêu cầu trước khi chạy
 
-1. **Docker Desktop** đang mở và chạy ở chế độ **Linux containers** (cấp tối thiểu 4 GB RAM).
-2. **Python 3.11+** đã cài đặt trên Windows (`python` sử dụng được trong PowerShell).
-3. **Đảm bảo các cổng cục bộ không bị dịch vụ chạy nền trên Windows chiếm dụng** (`3306`, `3307`, `13306`, `27017`, `27018`, `27019`). Nếu máy có cài sẵn MySQL hoặc MongoDB chạy dạng Windows Service, hãy tắt trước khi mở Docker:
-   ```powershell
-   net stop MySQL80 2>$null
-   net stop MongoDB 2>$null
-   ```
+1. Cài **Git**, **Python 3.11+**, **PowerShell 7** và **Docker Desktop** trên máy dùng demo. Mở Docker Desktop, chọn **Linux containers** (cấp tối thiểu 4 GB RAM).
+2. Mở **PowerShell 7**. `git --version`, `python --version` và `docker info` phải chạy được. Các lệnh bên dưới dành cho Windows.
+3. Các cổng `3306`, `3307`, `13306`, `27017–27019` phải trống. Nếu máy có MySQL ở cổng 3306, xem chế độ tùy chọn `-Rehearsal` ở mục 3.3.
 
 ---
 
 ## 3. Cách sử dụng `run_demo.ps1`
 
-Mở **PowerShell** tại thư mục `d:\HCMUT\HK261\CO3021_DBMS\topics`:
+Mở **PowerShell**. Nếu chưa có repo trên máy:
 
 ```powershell
-cd "d:\HCMUT\HK261\CO3021_DBMS\topics"
+git clone https://github.com/NghiaUT/dbms-lab-topics.git
+cd dbms-lab-topics
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+# Làm trước buổi demo, khi có Internet:
+.\run_demo.ps1 prepare
 ```
+
+`prepare` cài thư viện đúng theo cấu hình từng Topic, tạo cấu hình Topics 2/5 nếu chưa có, tải image và build Topic 4. Lệnh này **không chạy thí nghiệm, không khởi động DB và không xóa volume**. Nếu cài bị ngắt, chạy lại cùng lệnh; `.venv` chỉ được đánh dấu sẵn sàng sau khi cài thành công. Chạy `prepare` lại sau khi `git pull` để cập nhật thư viện/image trước buổi trình bày.
+
+**Hôm demo:** mở PowerShell tại thư mục repo, mở Docker Desktop, rồi dùng menu hoặc chọn một Topic ở dưới. Dữ liệu vẫn được sinh/nạp trực tiếp khi chạy thí nghiệm. Cả 5 Topic có thể kéo dài hơn 10 phút; xem [kết quả diễn tập](docs/DEMO_VERIFICATION.md) để chọn thời lượng phù hợp.
 
 ### 3.1. Chạy qua Menu tương tác (Khuyên dùng khi thuyết trình)
 
@@ -52,6 +56,7 @@ Các tùy chọn trong Menu:
 - Nhập **`1`**, **`2`**, **`3`**, **`4`**, hoặc **`5`**: Chạy riêng Topic tương ứng.
 - Nhập **chuỗi thứ tự cách nhau bằng dấu phẩy** (ví dụ: **`1,4,5`** hoặc **`2,3`**): Chạy liên tục và lần lượt đúng các Topic đã chọn theo thứ tự.
 - Nhập **`A`**: Chạy liên tục toàn bộ 5 Topics từ `1 -> 2 -> 3 -> 4 -> 5`.
+- Nhập **`P`**: Chuẩn bị thư viện và image trước buổi demo, tương đương lệnh `prepare`.
 - Nhập **`F`**: Chuyển đổi qua lại giữa chế độ **Fast Live Demo** (mặc định, tối ưu thời gian khi bảo vệ) và **Full Benchmark** (chạy đủ số vòng lặp như khi thu thập số liệu báo cáo).
 - Nhập **`C`**: Dọn sạch toàn bộ Docker containers và volumes của cả 5 Topics.
 - Nhập **`Q`**: Thoát chương trình.
@@ -59,6 +64,9 @@ Các tùy chọn trong Menu:
 ### 3.2. Chạy trực tiếp bằng tham số dòng lệnh (CLI)
 
 ```powershell
+# Chuẩn bị trước khi chạy demo trên máy mới
+.\run_demo.ps1 prepare
+
 # Chạy riêng một Topic ở chế độ Fast Live Demo (ví dụ Topic 4)
 .\run_demo.ps1 4
 
@@ -74,6 +82,22 @@ Các tùy chọn trong Menu:
 # Dọn sạch toàn bộ Docker containers & volumes của cả 5 Topics
 .\run_demo.ps1 clean
 ```
+
+### 3.3. Diễn tập trên máy đang có dữ liệu Docker
+
+```powershell
+# Mở Docker Desktop, chờ docker info chạy được rồi chạy một lượt trước ngày demo.
+docker info
+.\run_demo.ps1 prepare -Rehearsal
+.\run_demo.ps1 all -Rehearsal
+
+# Hôm demo, mở menu để chọn Topic hoặc nhập chuỗi như 2,3,5.
+.\run_demo.ps1 -Rehearsal
+```
+
+`-Rehearsal` dùng project Docker riêng cho từng Topic, chỉ dừng container của lượt đó sau khi chạy và **giữ volume**. Topic 5 có hai project riêng cho MongoDB standalone và replica set. MySQL của Topics 1/3/4 dùng cổng **23306**, nên không cần tắt MySQL cục bộ ở cổng 3306. Các cổng `3307`, `13306`, `23306`, `27017–27019` phải trống. Các bài thử vẫn tạo lại dữ liệu thí nghiệm trong project diễn tập.
+
+Lượt đầu tự cài thư viện và tải/build image, nên cần chạy trước khi thuyết trình. Lượt sau dùng lại môi trường Python và image đã tải; script in tổng thời gian từng Topic. Đây là chế độ diễn tập, không phải phép đo thay thế số liệu full benchmark. Lệnh không có `-Rehearsal` vẫn xóa volume như mô tả ở mục 4.
 
 ---
 
@@ -136,14 +160,14 @@ Phần Topic 2 được đồng bộ từ [topic-2-indexing tại commit `94e2ab
   1. **Pha 1 — Cấu hình ban đầu (`--phase baseline`, Bảng C.11)**: MySQL có sẵn index khóa chính và khóa ngoại; MongoDB chỉ có index `_id` mặc định. Ghi nhận hiện tượng `$lookup` của MongoDB phải thực hiện 10.000 lần collection scan (`10.000.000` documents examined).
   2. **Tối ưu chỉ mục (`benchmark/indexes.py`, Bảng 3.8)**: Tạo bổ sung 2 chỉ mục `customer_id` trên collection `customers` và `orders` của MongoDB.
   3. **Pha 2 — Cấu hình sau tối ưu (`--phase indexed`, Bảng 3.9)**: Đo lại cả 4 truy vấn và xuất execution plan mới, chứng minh số `totalDocsExamined` của `$lookup` giảm 99,9% (từ `10.000.000` xuống `10.000`) và thời gian JOIN trên MongoDB giảm hơn 80% nhưng MySQL vẫn giữ lợi thế ở phép JOIN quan hệ.
-  - *(Chế độ `Fast Live Demo` chạy 1 warm-up + 5 lượt đo/pha để kết thúc nhanh trong ~25 giây; chế độ `-FullBenchmark` chạy 5 warm-up + 30 lượt đo/pha đúng như báo cáo).*
+  - *(Chế độ `Fast Live Demo` chạy 1 warm-up + 5 lượt đo/pha để giảm thời gian trình bày; tổng thời gian còn gồm khởi động và nạp dữ liệu; chế độ `-FullBenchmark` chạy 5 warm-up + 30 lượt đo/pha đúng như báo cáo).*
 
 ---
 
 ### Topic 4 — Transaction (`Mục 3.4` & `Phụ lục C.4`)
 - **Dữ liệu & Môi trường**: Sử dụng **nguyên văn lược đồ 16 bảng của ứng dụng bán nội thất Luxury** (`schema.sql` & `indexes.sql`) trên MySQL 8.4.2 (`tx-mysql`) và ánh xạ sang **8 collection** kèm JSON Schema Validator trên cụm **MongoDB 8.0.23 Replica Set 3 node** (`tx-lab`).
 - **Các bài test mặc định được chạy**:
-  - **Ở chế độ `Fast Live Demo` (`python run.py --quick`)**: Chạy **22/24 test** trong ~1,5–2 phút, gồm toàn bộ **16 test Kịch bản A & B** cộng với **C2 & C3 cỡ nhỏ**:
+  - **Ở chế độ `Fast Live Demo`**: launcher truyền `--reps 3 --orders 150 --warmup 40 --threads 4 --per-thread 40`. Chạy **22/24 test**, gồm **18 test Kịch bản A & B** cộng với **4 test C2/C3** trên hai DBMS; hai test C1 được đánh dấu SKIP. Thời gian phụ thuộc máy và có thể kéo dài vài phút:
     - **A1 (Bảng 3.11)**: Đặt đơn gồm sofa + 2 bàn Venice khi Showroom Q1 chỉ còn 1 bàn → Kiểm chứng tính nguyên tử (`OUT_OF_STOCK` / CHECK `3819` trên MySQL và Validator `121` trên MongoDB hoàn tác toàn bộ lượt giữ chỗ sofa trước đó; hiện tượng "đơn ma" nếu MongoDB không dùng multi-document transaction).
     - **A2 (Bảng 3.11)**: Lỗi giữa giao dịch nhưng code tự quản lý bỏ qua lỗi rồi vẫn `COMMIT` → MySQL chỉ rollback câu lệnh lỗi và lưu "đơn ma" 580 triệu (nếu không bọc trong `withTransaction` / `EXIT HANDLER`), trong khi MongoDB tự hủy toàn bộ transaction (`NoSuchTransaction 251`).
     - **A3 & A4 (Bảng C.15)**: Xử lý đổi kho xuất từng phần bằng `SAVEPOINT` (MySQL hỗ trợ, MongoDB không có savepoint) và hành vi DDL (`CREATE TABLE` ngầm commit trên MySQL vs. `createIndex` bị từ chối trong transaction trên MongoDB).

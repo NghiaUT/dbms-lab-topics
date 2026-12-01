@@ -1,25 +1,27 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
     Script điều phối Demo tổng hợp cho 5 Topics (CO3021 - Hệ Quản Trị Cơ Sở Dữ Liệu).
 .DESCRIPTION
     Hỗ trợ chọn từng Topic (1..5) hoặc chạy liên tục tất cả các Topic.
-    Tự động dọn dẹp container và volume (docker compose down -v) trước và sau mỗi Topic
-    để đảm bảo dữ liệu, buffer pool và cổng mạng của Topic trước không ảnh hưởng Topic sau.
+    Mặc định dọn container và volume trước/sau mỗi Topic.
+    -Rehearsal dùng Compose project riêng, giữ volume và đổi cổng MySQL thành 23306.
 #>
 
 param(
     [Parameter(Position = 0)]
-    [ValidateSet("1", "2", "3", "4", "5", "all", "clean", "menu")]
+    [ValidateSet("1", "2", "3", "4", "5", "all", "prepare", "clean", "menu")]
     [string]$Topic = "menu",
 
-    [switch]$FullBenchmark
+    [switch]$FullBenchmark,
+    [switch]$Rehearsal
 )
 
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $env:PYTHONUTF8 = "1"
 $env:PYTHONIOENCODING = "utf-8"
+$env:PYTHONUNBUFFERED = "1"
 
 $RootDir = $PSScriptRoot
 $Topic1Dir = Join-Path $RootDir "topic-1-data-storage-and-management"
@@ -64,11 +66,18 @@ function Invoke-Native {
     }
 }
 
-function Invoke-DockerDown([string]$ComposeFile = "docker-compose.yml") {
+function Invoke-DockerDown([string]$ComposeFile = "docker-compose.yml", [string]$Project = "") {
     $prevEap = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
     try {
-        & docker compose -f $ComposeFile down -v --remove-orphans *> $null
+        $composeArgs = @("compose")
+        if ($Project) { $composeArgs += @("-p", $Project) }
+        $composeArgs += @("-f", $ComposeFile, "down", "--remove-orphans")
+        if ($Rehearsal) {
+            & docker @composeArgs *> $null
+        } else {
+            & docker @composeArgs -v *> $null
+        }
     } catch {
         # Bỏ qua nếu stack chưa chạy
     } finally {
@@ -106,23 +115,33 @@ function Assert-PortsFree([int[]]$Ports) {
         foreach ($b in $busy) {
             Write-Host "  - $b" -ForegroundColor Yellow
         }
-        Write-Host "  -> Hãy tắt MySQL/MongoDB đang chạy cục bộ trên Windows (chạy PowerShell bằng quyền Administrator):" -ForegroundColor Cyan
-        Write-Host "     net stop MongoDB ; taskkill /F /IM mysqld.exe" -ForegroundColor White
+        Write-Host "  -> Kiểm tra ứng dụng đang dùng các cổng trên và dừng ứng dụng đó nếu phù hợp." -ForegroundColor Cyan
+        if (-not $Rehearsal) {
+            Write-Host "     Nếu chỉ cổng 3306 bị chiếm, dùng -Rehearsal để chuyển MySQL demo sang 23306." -ForegroundColor White
+        }
         throw "Không thể khởi động Docker container vì cổng đang bị chiếm dụng."
     }
 }
 
-function Stop-AllTopicsEnvironment {
+function Stop-AllTopicsEnvironment([switch]$CleanRehearsal) {
     Assert-DockerReady
-    Write-Step "Đang dọn dẹp toàn bộ Docker containers & volumes của các Topics để cô lập môi trường..."
+    if ($Rehearsal -and -not $CleanRehearsal) {
+        Write-Step "Diễn tập với project riêng $env:COMPOSE_PROJECT_NAME; giữ các volume hiện có."
+        return
+    }
+    if ($Rehearsal) {
+        Write-Step "Dừng các project diễn tập; giữ volume và các project khác."
+    } else {
+        Write-Step "Đang dọn dẹp toàn bộ Docker containers & volumes của các Topics để cô lập môi trường..."
+    }
 
     $composeTargets = @(
-        @{ Dir = $Topic1Dir; File = "docker-compose.yml" },
-        @{ Dir = $Topic2Dir; File = "benchmark\docker-compose.yml" },
-        @{ Dir = $Topic3Dir; File = "docker-compose.yml" },
-        @{ Dir = $Topic4Dir; File = "docker-compose.yml" },
-        @{ Dir = $Topic5Dir; File = "docker-compose.yml" },
-        @{ Dir = $Topic5Dir; File = "docker-compose.b2.yml" }
+        @{ Dir = $Topic1Dir; File = "docker-compose.yml"; Project = "dbms-rehearsal-topic1" },
+        @{ Dir = $Topic2Dir; File = "benchmark\docker-compose.yml"; Project = "dbms-rehearsal-topic2" },
+        @{ Dir = $Topic3Dir; File = "docker-compose.yml"; Project = "dbms-rehearsal-topic3" },
+        @{ Dir = $Topic4Dir; File = "docker-compose.yml"; Project = "dbms-rehearsal-topic4" },
+        @{ Dir = $Topic5Dir; File = "docker-compose.yml"; Project = "dbms-rehearsal-topic5" },
+        @{ Dir = $Topic5Dir; File = "docker-compose.b2.yml"; Project = "dbms-rehearsal-topic5-b2" }
     )
 
     foreach ($t in $composeTargets) {
@@ -130,12 +149,18 @@ function Stop-AllTopicsEnvironment {
         if (Test-Path -LiteralPath $composePath) {
             Push-Location $t.Dir
             try {
-                Invoke-DockerDown -ComposeFile $t.File
+                if ($Rehearsal) {
+                    Invoke-DockerDown -ComposeFile $t.File -Project $t.Project
+                } else {
+                    Invoke-DockerDown -ComposeFile $t.File
+                }
             } finally {
                 Pop-Location
             }
         }
     }
+
+    if ($Rehearsal) { return }
 
     # Xóa các container đặt container_name cố định (trường hợp từng tạo từ thư mục/project khác)
     $prevEap = $ErrorActionPreference
@@ -151,18 +176,30 @@ function Stop-AllTopicsEnvironment {
 
 function Ensure-Venv([string]$WorkDir, [string]$VenvRelPath, [string[]]$Packages, [string]$ReqFile = "") {
     $venvPython = Join-Path $WorkDir "$VenvRelPath\Scripts\python.exe"
-    if (-not (Test-Path -LiteralPath $venvPython)) {
+    $marker = Join-Path $WorkDir "$VenvRelPath\.demo-dependencies"
+    $signature = $Packages -join "`n"
+    if ($ReqFile) {
+        $requirements = Join-Path $WorkDir $ReqFile
+        if (-not (Test-Path -LiteralPath $requirements)) { throw "Thiếu file thư viện: $requirements" }
+        $signature += "`nrequirements:" + (Get-FileHash -LiteralPath $requirements -Algorithm SHA256).Hash
+    }
+    $newVenv = -not (Test-Path -LiteralPath $venvPython)
+    if ($newVenv) {
         Write-Step "Khởi tạo môi trường Python ảo tại $WorkDir\$VenvRelPath..."
+        Invoke-Native -FilePath "python" -Arguments @("-m", "venv", (Join-Path $WorkDir $VenvRelPath)) | Out-Host
+    }
+    if ($newVenv -or -not (Test-Path -LiteralPath $marker) -or [IO.File]::ReadAllText($marker) -cne $signature) {
+        # Chỉ đánh dấu sẵn sàng sau khi cài thành công; lần cài bị ngắt có thể chạy tiếp.
         Push-Location $WorkDir
         try {
-            Invoke-Native -FilePath "python" -Arguments @("-m", "venv", $VenvRelPath) | Out-Host
-            Invoke-Native -FilePath $venvPython -Arguments @("-m", "pip", "install", "--upgrade", "pip") -Silent | Out-Host
-            if ($ReqFile -and (Test-Path -LiteralPath $ReqFile)) {
+            if ($ReqFile) {
                 Invoke-Native -FilePath $venvPython -Arguments @("-m", "pip", "install", "-r", $ReqFile) | Out-Host
             }
             if ($Packages.Count -gt 0) {
                 Invoke-Native -FilePath $venvPython -Arguments (@("-m", "pip", "install") + $Packages) | Out-Host
             }
+            Invoke-Native -FilePath $venvPython -Arguments @("-m", "pip", "check") | Out-Host
+            [IO.File]::WriteAllText($marker, $signature)
         } finally {
             Pop-Location
         }
@@ -170,17 +207,73 @@ function Ensure-Venv([string]$WorkDir, [string]$VenvRelPath, [string[]]$Packages
     return [string]$venvPython
 }
 
+function Get-TopicPython([int]$Number) {
+    switch ($Number) {
+        1 { Ensure-Venv -WorkDir $Topic1Dir -VenvRelPath ".venv" -ReqFile "requirements.txt" -Packages @() }
+        2 { Ensure-Venv -WorkDir $Topic2Dir -VenvRelPath "benchmark\.venv" -ReqFile "benchmark\requirements.txt" -Packages @() }
+        3 { Ensure-Venv -WorkDir $Topic3Dir -VenvRelPath ".venv" -ReqFile "benchmark\requirements.txt" -Packages @() }
+        5 { Ensure-Venv -WorkDir $Topic5Dir -VenvRelPath ".venv" -Packages @(
+            "PyMySQL[rsa]==1.2.3", "pymongo==4.19.0", "PyYAML==6.0.3", "tzdata==2026.5"
+        ) }
+    }
+}
+
+function Ensure-Topic5Config([string]$Python) {
+    $hasEnv = Test-Path -LiteralPath '.env'
+    $hasConfig = Test-Path -LiteralPath 'experiments\concurrency_control\config\config.yaml'
+    if ($hasEnv -xor $hasConfig) {
+        throw 'Topic 5: thiếu một trong hai file .env/config.yaml. Khôi phục cặp cấu hình đã dùng với volume hiện có trước khi chạy lại.'
+    }
+    if (-not $hasEnv) {
+        Invoke-Native -FilePath $Python -Arguments @("-X", "utf8", "experiments/concurrency_control/run.py", "init-config")
+    }
+}
+
+function Invoke-Prepare {
+    Assert-DockerReady
+    Write-Header "CHUẨN BỊ TRƯỚC BUỔI DEMO (không chạy thí nghiệm)"
+    Invoke-Native -FilePath "python" -Arguments @("-c", "import sys; assert sys.version_info >= (3,11), 'Can Python 3.11 tro len'")
+    foreach ($number in @(1, 2, 3, 5)) { $null = Get-TopicPython $number }
+    Push-Location $Topic2Dir
+    try {
+        Invoke-Native -FilePath (Get-TopicPython 2) -Arguments @('-X', 'utf8', 'benchmark/bench.py', 'init')
+    } finally { Pop-Location }
+    Push-Location $Topic5Dir
+    try { Ensure-Topic5Config -Python (Get-TopicPython 5) } finally { Pop-Location }
+    $targets = @(
+        @{ Dir = $Topic1Dir; File = 'docker-compose.yml' },
+        @{ Dir = (Join-Path $Topic2Dir 'benchmark'); File = 'docker-compose.yml' },
+        @{ Dir = $Topic3Dir; File = 'docker-compose.yml' },
+        @{ Dir = $Topic5Dir; File = 'docker-compose.yml' },
+        @{ Dir = $Topic5Dir; File = 'docker-compose.b2.yml' }
+    )
+    foreach ($target in $targets) {
+        Push-Location $target.Dir
+        try {
+            Write-Step "Tải image: $($target.Dir)"
+            Invoke-Native -FilePath 'docker' -Arguments @('compose', '-f', $target.File, 'pull')
+        } finally { Pop-Location }
+    }
+    Push-Location $Topic4Dir
+    try {
+        if ($Rehearsal) { $env:COMPOSE_PROJECT_NAME = 'dbms-rehearsal-topic4' }
+        Write-Step 'Build image Topic 4 (lần đầu cần Internet)...'
+        Invoke-Native -FilePath 'docker' -Arguments @('compose', 'build')
+    } finally { Pop-Location }
+    Write-Step 'Đã chuẩn bị thư viện, cấu hình và image. Chạy run_demo.ps1 để mở menu demo.'
+}
+
 # ==============================================================================
 # TOPIC 1: DATA STORAGE & MANAGEMENT
 # ==============================================================================
 function Invoke-Topic1 {
+    if ($Rehearsal) { $env:COMPOSE_PROJECT_NAME = 'dbms-rehearsal-topic1' }
+    if ($Rehearsal) { $env:TOPIC_MYSQL_PORT = '23306' }
     Write-Header "TOPIC 1: DATA STORAGE & MANAGEMENT (MySQL InnoDB vs MongoDB WiredTiger)"
     Stop-AllTopicsEnvironment
-    Assert-PortsFree @(3306, 27017)
+    Assert-PortsFree @([int]$(if ($Rehearsal) {23306} else {3306}), 27017)
 
-    $py = Ensure-Venv -WorkDir $Topic1Dir -VenvRelPath ".venv" -Packages @(
-        "dnspython", "Faker", "mysql-connector-python", "pymongo", "tzdata"
-    )
+    $py = Get-TopicPython 1
 
     Push-Location $Topic1Dir
     try {
@@ -219,11 +312,12 @@ function Invoke-Topic2Step([string]$StepName) {
 }
 
 function Invoke-Topic2 {
+    if ($Rehearsal) { $env:COMPOSE_PROJECT_NAME = 'dbms-rehearsal-topic2' }
     Write-Header "TOPIC 2: INDEXING (100.000 Products - Access Path, Sort, Covering & Array Index)"
     Stop-AllTopicsEnvironment
     Assert-PortsFree @(13306, 27018)
 
-    $py = Ensure-Venv -WorkDir $Topic2Dir -VenvRelPath "benchmark\.venv" -ReqFile "benchmark\requirements.txt" -Packages @()
+    $py = Get-TopicPython 2
 
     Push-Location $Topic2Dir
     try {
@@ -262,11 +356,13 @@ function Invoke-Topic2 {
 # TOPIC 3: QUERY PROCESSING
 # ==============================================================================
 function Invoke-Topic3 {
+    if ($Rehearsal) { $env:COMPOSE_PROJECT_NAME = 'dbms-rehearsal-topic3' }
+    if ($Rehearsal) { $env:TOPIC_MYSQL_PORT = '23306' }
     Write-Header "TOPIC 3: QUERY PROCESSING (Filter, JOIN / `$lookup, Aggregation, Customer Filter)"
     Stop-AllTopicsEnvironment
-    Assert-PortsFree @(3306, 27017)
+    Assert-PortsFree @([int]$(if ($Rehearsal) {23306} else {3306}), 27017)
 
-    $py = Ensure-Venv -WorkDir $Topic3Dir -VenvRelPath ".venv" -ReqFile "benchmark\requirements.txt" -Packages @()
+    $py = Get-TopicPython 3
 
     Push-Location $Topic3Dir
     try {
@@ -298,14 +394,16 @@ function Invoke-Topic3 {
 # TOPIC 4: TRANSACTION
 # ==============================================================================
 function Invoke-Topic4 {
+    if ($Rehearsal) { $env:COMPOSE_PROJECT_NAME = 'dbms-rehearsal-topic4' }
+    if ($Rehearsal) { $env:MYSQL_HOST_PORT = '23306' }
     Write-Header "TOPIC 4: TRANSACTION (ACID, Isolation Anomalies, Recovery & Concurrency Throughput)"
     Stop-AllTopicsEnvironment
-    Assert-PortsFree @(3306, 27017, 27018, 27019)
+    Assert-PortsFree @([int]$(if ($Rehearsal) {23306} else {3306}), 27017, 27018, 27019)
 
     Push-Location $Topic4Dir
     try {
         Write-Step "1. Khởi động tx-mysql (8.4.2) và tx-lab (MongoDB 8.0.23 Replica Set 3 node + Python test runner)..."
-        Invoke-Native -FilePath "docker" -Arguments @("compose", "up", "-d", "--build")
+        Invoke-Native -FilePath "docker" -Arguments @("compose", "up", "-d")
 
         Write-Step "2. Đợi tx-mysql và tx-lab đạt trạng thái healthy..."
         $maxWait = 90
@@ -355,7 +453,7 @@ function Invoke-Topic4 {
             Write-Step "3. Chạy toàn bộ 24 bài test Kịch bản A, B, C (bao gồm C1 kill -9 crash recovery)..."
             Invoke-Native -FilePath "docker" -Arguments ($execBaseArgs + @("--allow-crash"))
         } else {
-            Write-Step "3. Chạy gói Demo (Toàn bộ 16 test Kịch bản A & B + C2/C3 3 lần lặp xoay vòng chống nhiễu)..."
+            Write-Step "3. Chạy gói Demo (Toàn bộ 18 test Kịch bản A & B + C2/C3 3 lần lặp xoay vòng chống nhiễu)..."
             Invoke-Native -FilePath "docker" -Arguments ($execBaseArgs + @("--reps", "3", "--orders", "150", "--warmup", "40", "--threads", "4", "--per-thread", "40"))
         }
 
@@ -374,29 +472,25 @@ function Invoke-Topic4 {
 # TOPIC 5: CONCURRENCY CONTROL
 # ==============================================================================
 function Invoke-Topic5 {
+    if ($Rehearsal) { $env:COMPOSE_PROJECT_NAME = 'dbms-rehearsal-topic5' }
+    $b2Project = if ($Rehearsal) { 'dbms-rehearsal-topic5-b2' } else { 'dbms-b2' }
     Write-Header "TOPIC 5: CONCURRENCY CONTROL (Last Item, Lock Wait/Deadlock vs WriteConflict, Throughput)"
     Stop-AllTopicsEnvironment
     Assert-PortsFree @(3307, 27018, 27019)
 
-    $py = Ensure-Venv -WorkDir $Topic5Dir -VenvRelPath ".venv" -Packages @(
-        "PyMySQL[rsa]==1.2.3", "pymongo==4.19.0", "PyYAML==6.0.3", "tzdata==2026.5"
-    )
+    $py = Get-TopicPython 5
 
     Push-Location $Topic5Dir
     try {
-        Write-Step "1. Khởi tạo cấu hình mật khẩu mới cho Volume sạch (init-config)..."
-        if (Test-Path -LiteralPath ".env") { Remove-Item -LiteralPath ".env" -Force }
-        if (Test-Path -LiteralPath "experiments\concurrency_control\config\config.yaml") {
-            Remove-Item -LiteralPath "experiments\concurrency_control\config\config.yaml" -Force
-        }
-        Invoke-Native -FilePath $py -Arguments @("-X", "utf8", "experiments/concurrency_control/run.py", "init-config")
+        Write-Step "1. Chuẩn bị cặp .env/config.yaml (giữ cấu hình để khớp mật khẩu volume)..."
+        Ensure-Topic5Config -Python $py
 
         Write-Step "2. Khởi động MySQL (3307) & MongoDB Standalone (27018) cho E1 và E3..."
         Invoke-Native -FilePath "docker" -Arguments @("compose", "up", "-d", "--wait", "--wait-timeout", "240")
 
         Write-Step "3. Khởi động MongoDB Replica Set rsB2 (27019) cho E2..."
-        Invoke-Native -FilePath "docker" -Arguments @("compose", "-f", "docker-compose.b2.yml", "up", "-d", "--wait", "--wait-timeout", "240", "mongodb")
-        Invoke-Native -FilePath "docker" -Arguments @("compose", "-f", "docker-compose.b2.yml", "exec", "-T", "mongodb", "mongosh", "--quiet", "--host", "127.0.0.1", "--file", "/opt/b2/setup-mongodb.js")
+        Invoke-Native -FilePath "docker" -Arguments @("compose", "-p", $b2Project, "-f", "docker-compose.b2.yml", "up", "-d", "--wait", "--wait-timeout", "240", "mongodb")
+        Invoke-Native -FilePath "docker" -Arguments @("compose", "-p", $b2Project, "-f", "docker-compose.b2.yml", "exec", "-T", "mongodb", "mongosh", "--quiet", "--host", "127.0.0.1", "--file", "/opt/b2/setup-mongodb.js")
 
         Write-Step "4. Kiểm tra kết nối và dữ liệu khởi tạo (check --db both)..."
         Invoke-Native -FilePath $py -Arguments @("-X", "utf8", "experiments/concurrency_control/run.py", "check", "--db", "both")
@@ -422,7 +516,7 @@ function Invoke-Topic5 {
     } finally {
         Write-Step "9. Dọn dẹp môi trường Topic 5..."
         Invoke-DockerDown -ComposeFile "docker-compose.yml"
-        Invoke-DockerDown -ComposeFile "docker-compose.b2.yml"
+        Invoke-DockerDown -ComposeFile "docker-compose.b2.yml" -Project $b2Project
         Pop-Location
     }
 }
@@ -430,65 +524,99 @@ function Invoke-Topic5 {
 # ==============================================================================
 # ĐIỀU PHỐI MENU & THỰC THI
 # ==============================================================================
-function Run-Selection([string]$Choice) {
-    switch ($Choice) {
-        "1"     { Invoke-Topic1 }
-        "2"     { Invoke-Topic2 }
-        "3"     { Invoke-Topic3 }
-        "4"     { Invoke-Topic4 }
-        "5"     { Invoke-Topic5 }
-        "all"   {
-            Invoke-Topic1
-            Invoke-Topic2
-            Invoke-Topic3
-            Invoke-Topic4
-            Invoke-Topic5
-            Write-Header "HOÀN TẤT TOÀN BỘ 5 TOPICS DEMO!"
+function Invoke-TimedTopic([string]$Number) {
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    try {
+        switch ($Number) {
+            "1" { Invoke-Topic1 }
+            "2" { Invoke-Topic2 }
+            "3" { Invoke-Topic3 }
+            "4" { Invoke-Topic4 }
+            "5" { Invoke-Topic5 }
         }
-        "clean" { Stop-AllTopicsEnvironment }
+    } finally {
+        Write-Step ("Topic {0}: tổng thời gian {1:N1} giây (gồm chuẩn bị và dọn container)." -f $Number, $clock.Elapsed.TotalSeconds)
     }
 }
 
-if ($Topic -ne "menu") {
-    Run-Selection $Topic
-    exit 0
+function Run-Selection([string]$Choice) {
+    switch ($Choice) {
+        "1"     { Invoke-TimedTopic "1" }
+        "2"     { Invoke-TimedTopic "2" }
+        "3"     { Invoke-TimedTopic "3" }
+        "4"     { Invoke-TimedTopic "4" }
+        "5"     { Invoke-TimedTopic "5" }
+        "all"   {
+            foreach ($number in 1..5) { Invoke-TimedTopic "$number" }
+            Write-Header "HOÀN TẤT TOÀN BỘ 5 TOPICS DEMO!"
+        }
+        "prepare" { Invoke-Prepare }
+        "clean" { Stop-AllTopicsEnvironment -CleanRehearsal }
+    }
 }
 
-while ($true) {
-    Write-Header "MENU DEMO THỰC NGHIỆM CO3021 (MySQL InnoDB vs MongoDB WiredTiger)"
-    $modeLabel = if ($FullBenchmark) { "FULL BENCHMARK (Số vòng lặp đầy đủ như báo cáo)" } else { "FAST LIVE DEMO (Tối ưu thời gian thuyết trình)" }
-    Write-Host "  Chế độ hiện tại : $modeLabel" -ForegroundColor Magenta
-    Write-Host "  Cô lập dữ liệu  : Tự động 'docker compose down -v' trước & sau mỗi Topic" -ForegroundColor DarkCyan
-    Write-Host ""
-    Write-Host "  [1] Topic 1 - Data Storage & Management (Kịch bản B & C: Dung lượng, Nén, Ghi & OPTIMIZE/compact)"
-    Write-Host "  [2] Topic 2 - Indexing (Live Demo E1, E3, E4 Covering Index, E7 Array Index trên 100.000 SP)"
-    Write-Host "  [3] Topic 3 - Query Processing (4 truy vấn trước & sau khi tối ưu Index `$lookup cho MongoDB)"
-    Write-Host "  [4] Topic 4 - Transaction (Kịch bản A Atomicity, B Isolation/Write Skew, C2/C3 Throughput)"
-    Write-Host "  [5] Topic 5 - Concurrency Control (E1 Last Item, E2.1 Lock Wait, E2.2 Deadlock vs WriteConflict, E3)"
-    Write-Host "  [A] Chạy LIÊN TỤC & LẦN LƯỢT cả 5 Topics (1 -> 2 -> 3 -> 4 -> 5)"
-    Write-Host "  [C] Dọn sạch toàn bộ Docker containers & volumes của cả 5 Topics"
-    Write-Host "  [F] Chuyển đổi chế độ Fast Demo <-> Full Benchmark"
-    Write-Host "  [Q] Thoát"
-    Write-Host ""
+$previousDemoEnvironment = @{}
+foreach ($name in @('COMPOSE_PROJECT_NAME', 'TOPIC_MYSQL_PORT', 'MYSQL_HOST_PORT')) {
+    $previousDemoEnvironment[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
+}
 
-    $inputChoice = (Read-Host "Chọn chức năng (1-5, A, C, F, Q) hoặc nhập chuỗi thứ tự (vd: 1,4,5)").Trim().ToLower()
+try {
+    if ($Topic -ne "menu") {
+        Run-Selection $Topic
+        exit 0
+    }
 
-    if ($inputChoice -eq "q") {
-        Write-Host "Đã thoát chương trình Demo." -ForegroundColor Yellow
-        break
-    } elseif ($inputChoice -eq "f") {
-        $FullBenchmark = -not $FullBenchmark
-        continue
-    } elseif ($inputChoice -eq "a") {
-        Run-Selection "all"
-    } elseif ($inputChoice -eq "c") {
-        Run-Selection "clean"
-    } elseif ($inputChoice -match "^[1-5](,[1-5])*$") {
-        $seq = $inputChoice.Split(",")
-        foreach ($item in $seq) {
-            Run-Selection $item.Trim()
+    while ($true) {
+        Write-Header "MENU DEMO THỰC NGHIỆM CO3021 (MySQL InnoDB vs MongoDB WiredTiger)"
+        $modeLabel = if ($FullBenchmark) { "FULL BENCHMARK (Số vòng lặp đầy đủ như báo cáo)" } else { "FAST LIVE DEMO (Tối ưu thời gian thuyết trình)" }
+        Write-Host "  Chế độ hiện tại : $modeLabel" -ForegroundColor Magenta
+        if ($Rehearsal) {
+            Write-Host "  Diễn tập       : Project riêng; giữ volume; MySQL Topics 1/3/4 ở cổng 23306" -ForegroundColor DarkCyan
+        } else {
+            Write-Host "  Cô lập dữ liệu  : Tự động 'docker compose down -v' trước & sau mỗi Topic" -ForegroundColor DarkCyan
         }
-    } else {
-        Write-Host "Lựa chọn không hợp lệ. Vui lòng nhập 1..5, chuỗi thứ tự (vd: 1,3,4), A, C, F hoặc Q." -ForegroundColor Red
+        Write-Host ""
+        Write-Host "  [1] Topic 1 - Data Storage & Management (Kịch bản B & C: Dung lượng, Nén, Ghi & OPTIMIZE/compact)"
+        Write-Host "  [2] Topic 2 - Indexing (Live Demo E1, E3, E4 Covering Index, E7 Array Index trên 100.000 SP)"
+        Write-Host "  [3] Topic 3 - Query Processing (4 truy vấn trước & sau khi tối ưu Index `$lookup cho MongoDB)"
+        Write-Host "  [4] Topic 4 - Transaction (Kịch bản A Atomicity, B Isolation/Write Skew, C2/C3 Throughput)"
+        Write-Host "  [5] Topic 5 - Concurrency Control (E1 Last Item, E2.1 Lock Wait, E2.2 Deadlock vs WriteConflict, E3)"
+        Write-Host "  [A] Chạy LIÊN TỤC & LẦN LƯỢT cả 5 Topics (1 -> 2 -> 3 -> 4 -> 5)"
+        if ($Rehearsal) {
+            Write-Host "  [C] Dừng container diễn tập của cả 5 Topics (giữ volume)"
+        } else {
+            Write-Host "  [C] Dọn sạch toàn bộ Docker containers & volumes của cả 5 Topics"
+        }
+        Write-Host "  [P] Chuẩn bị thư viện và image trước buổi demo (không chạy thí nghiệm)"
+        Write-Host "  [F] Chuyển đổi chế độ Fast Demo <-> Full Benchmark"
+        Write-Host "  [Q] Thoát"
+        Write-Host ""
+
+        $inputChoice = (Read-Host "Chọn chức năng (1-5, A, P, C, F, Q) hoặc nhập chuỗi thứ tự (vd: 1,4,5)").Trim().ToLower()
+
+        if ($inputChoice -eq "q") {
+            Write-Host "Đã thoát chương trình Demo." -ForegroundColor Yellow
+            break
+        } elseif ($inputChoice -eq "f") {
+            $FullBenchmark = -not $FullBenchmark
+            continue
+        } elseif ($inputChoice -eq "p") {
+            Run-Selection "prepare"
+        } elseif ($inputChoice -eq "a") {
+            Run-Selection "all"
+        } elseif ($inputChoice -eq "c") {
+            Run-Selection "clean"
+        } elseif ($inputChoice -match "^[1-5](,[1-5])*$") {
+            $seq = $inputChoice.Split(",")
+            foreach ($item in $seq) {
+                Run-Selection $item.Trim()
+            }
+        } else {
+            Write-Host "Lựa chọn không hợp lệ. Vui lòng nhập 1..5, chuỗi thứ tự (vd: 1,3,4), A, P, C, F hoặc Q." -ForegroundColor Red
+        }
+    }
+} finally {
+    foreach ($name in $previousDemoEnvironment.Keys) {
+        [Environment]::SetEnvironmentVariable($name, $previousDemoEnvironment[$name], 'Process')
     }
 }
